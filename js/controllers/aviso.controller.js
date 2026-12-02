@@ -28,10 +28,25 @@ from
 "../components.js";
 
 /* ==========================================================
-   Canais oficiais (fonte: pesquisa do Vinicius, 02/12/2026)
+   Canais oficiais da Ouvidoria Geral de Barueri
+   (fonte: portal da Prefeitura, conferido em 02/12/2026)
 ========================================================== */
 
 const WHATSAPP_PREFEITURA = "551141983151";
+
+const EMAIL_OUVIDORIA = "ouvidoria@barueri.sp.gov.br";
+
+const ASSUNTO = "Comunicação de descarte irregular de resíduos";
+
+/* App OUV Barueri: no Android abre direto a página do app na
+   Google Play (que oferece "Abrir" se já estiver instalado).
+   Nos outros aparelhos abre a página do OUV no portal, que
+   tem os links da Google Play e da App Store. */
+const OUV_PLAY_STORE =
+    "https://play.google.com/store/apps/details?id=br.gov.sp.barueri.AloBarueri&hl=pt_BR";
+
+const OUV_PORTAL =
+    "https://portal.barueri.sp.gov.br/cidadao/ouvidoria/-ouv-barueri";
 
 /* ==========================================================
    Estado da tela
@@ -142,6 +157,18 @@ function configurarEventos(){
         .getElementById("avisoCopiar")
 
         ?.addEventListener("click", copiarMensagem);
+
+    document
+
+        .getElementById("avisoOuv")
+
+        ?.addEventListener("click", abrirOuv);
+
+    document
+
+        .getElementById("avisoEmail")
+
+        ?.addEventListener("click", abrirEmail);
 
     document
 
@@ -489,6 +516,27 @@ function abrirWhatsapp(){
 
 }
 
+/* Copia a mensagem (sem asteriscos). Retorna true se deu certo. */
+async function copiarParaAreaDeTransferencia(){
+
+    try{
+
+        await navigator.clipboard.writeText(montarMensagem());
+
+        return true;
+
+    }
+
+    catch(error){
+
+        console.error(error);
+
+        return false;
+
+    }
+
+}
+
 async function copiarMensagem(){
 
     if(!mensagemPronta()){
@@ -497,21 +545,77 @@ async function copiarMensagem(){
 
     }
 
-    try{
-
-        await navigator.clipboard.writeText(montarMensagem());
+    if(await copiarParaAreaDeTransferencia()){
 
         showToast("Mensagem copiada! Cole no canal oficial da Prefeitura 📋");
 
     }
 
-    catch(error){
-
-        console.error(error);
+    else{
 
         showToast("Não deu pra copiar. Selecione o texto da prévia e copie manualmente.", "error");
 
     }
+
+}
+
+async function abrirOuv(){
+
+    if(!mensagemPronta()){
+
+        return;
+
+    }
+
+    // Abre a aba ANTES do await: navegadores de celular
+    // bloqueiam window.open que acontece depois de uma espera
+    const ehAndroid = /android/i.test(navigator.userAgent);
+
+    window.open(ehAndroid ? OUV_PLAY_STORE : OUV_PORTAL, "_blank", "noopener");
+
+    const copiou = await copiarParaAreaDeTransferencia();
+
+    showToast(
+
+        copiou
+
+        ? "Mensagem copiada! No OUV, escolha o tipo de manifestação e cole o texto 📲"
+
+        : "Abra o OUV e copie o texto da prévia manualmente.",
+
+        copiou ? "success" : "error"
+
+    );
+
+}
+
+function abrirEmail(){
+
+    if(!mensagemPronta()){
+
+        return;
+
+    }
+
+    const url =
+
+        `mailto:${EMAIL_OUVIDORIA}` +
+
+        `?subject=${encodeURIComponent(ASSUNTO)}` +
+
+        `&body=${encodeURIComponent(montarMensagem())}`;
+
+    window.location.href = url;
+
+    showToast(
+
+        fotoSelecionada
+
+        ? "E-mail pronto! Anexe a foto e confirme o envio ✉️"
+
+        : "E-mail pronto! Confirme o envio no seu app de e-mail ✉️"
+
+    );
 
 }
 

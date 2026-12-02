@@ -337,6 +337,22 @@ export const ACHIEVEMENTS = [
     },
 
     {
+        id: "cabeca-verde",
+        name: "Cabeça Verde",
+        description: "Acerte todas as perguntas de um quiz.",
+        icon: "🧠",
+        condition: (stats) => (stats.quizPerfect || 0) >= 1
+    },
+
+    {
+        id: "estudante-dedicado",
+        name: "Estudante Dedicado",
+        description: "Complete 10 quizzes.",
+        icon: "📚",
+        condition: (stats) => (stats.quizRounds || 0) >= 10
+    },
+
+    {
         id: "sequencia-de-fogo",
         name: "Sequência de Fogo",
         description: "Recicle por 3 dias seguidos.",

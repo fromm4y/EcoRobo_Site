@@ -74,6 +74,22 @@ export default class StatisticsModel {
     this.averageTime = data.averageTime || 0;
 
     /* =====================================================
+        QUIZ (pós-escaneamento — ver js/quiz.js)
+    ====================================================== */
+
+    // Rodadas de quiz completadas (cada "Refazer" conta)
+    this.quizRounds = data.quizRounds || 0;
+
+    // Total de perguntas respondidas
+    this.quizAnswered = data.quizAnswered || 0;
+
+    // Total de respostas certas
+    this.quizCorrect = data.quizCorrect || 0;
+
+    // Rodadas com todas as respostas certas
+    this.quizPerfect = data.quizPerfect || 0;
+
+    /* =====================================================
         IMPACTO AMBIENTAL
     ====================================================== */
 
@@ -133,6 +149,11 @@ export default class StatisticsModel {
       bestScore: this.bestScore,
       averageScore: this.averageScore,
       averageTime: this.averageTime,
+
+      quizRounds: this.quizRounds,
+      quizAnswered: this.quizAnswered,
+      quizCorrect: this.quizCorrect,
+      quizPerfect: this.quizPerfect,
 
       co2Saved: this.co2Saved,
       waterSaved: this.waterSaved,

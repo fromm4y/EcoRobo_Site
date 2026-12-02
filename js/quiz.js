@@ -8,6 +8,9 @@
 
    Tudo é montado com textContent (nunca innerHTML com dado
    variável), então não há risco de injeção de HTML.
+
+   opcoes.aoTerminar({ categoria, acertos, total }) é chamado
+   ao fim de cada rodada (usado pra salvar a nota no perfil).
 ========================================================== */
 
 import {
@@ -28,7 +31,7 @@ from
    tiver perguntas cadastradas.
 ========================================================== */
 
-export function iniciarQuiz(container, categoria){
+export function iniciarQuiz(container, categoria, opcoes = {}){
 
     if(!container){
 
@@ -47,6 +50,8 @@ export function iniciarQuiz(container, categoria){
     }
 
     container.classList.remove("hidden");
+
+    container._aoTerminar = opcoes.aoTerminar;
 
     novaRodada(container, categoria, banco);
 
@@ -246,6 +251,12 @@ function renderizarFinal(container, categoria, banco, estado){
     const total = estado.perguntas.length;
 
     const { acertos } = estado;
+
+    if(typeof container._aoTerminar === "function"){
+
+        container._aoTerminar({ categoria, acertos, total });
+
+    }
 
     const mensagem =
 
