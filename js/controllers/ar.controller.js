@@ -42,13 +42,13 @@ from
 
 import {
 
-    navigate
+    voltarDaExperiencia
 
 }
 
 from
 
-"../router.js";
+"../experiencias.js";
 
 /* ==========================================================
    Chave usada pra passar a categoria escaneada da tela de
@@ -85,14 +85,13 @@ document.addEventListener("pageChanged", (event) => {
 
 export async function initArController(){
 
-    // Sair da tela de AR sempre volta pra Home, independente de
-    // onde o usuário entrou (Resultado ou Catálogo) — mesmo
-    // comportamento já pedido pro Jogo.
+    // Voltar leva pro Detalhe do item (se veio do Catálogo) ou
+    // pra Home (se veio do Resultado) — ver experiencias.js.
     await renderNavbar({
 
         showBack: true,
 
-        onBack: () => navigate("home")
+        onBack: voltarDaExperiencia
 
     });
 
@@ -107,6 +106,14 @@ export async function initArController(){
 ========================================================== */
 
 function carregarAR(){
+
+    acompanharPermissaoCamera();
+
+    document
+
+        .getElementById("arTentarDeNovo")
+
+        ?.addEventListener("click", tentarDeNovo);
 
     const categoria = sessionStorage.getItem(CATEGORIA_KEY);
 
@@ -179,6 +186,14 @@ function tratarMensagemDoAR(event, iframe, categoria){
 
     }
 
+    if(status === "cameraError"){
+
+        mostrarErroCamera(event.data?.erro);
+
+        return;
+
+    }
+
     if(status === "cameraReady"){
 
         esconderLoadingOverlay();
@@ -208,11 +223,170 @@ function tratarMensagemDoAR(event, iframe, categoria){
 }
 
 /* ==========================================================
+   Permissão da câmera
+
+   Enquanto o navegador espera a pessoa responder o pedido de
+   câmera, o overlay explica o que fazer (antes ficava só
+   "Abrindo câmera..." sem dizer que precisava tocar em
+   Permitir). A Permissions API não existe em todo navegador
+   (ex.: Firefox não aceita "camera") — aí só mostra a dica
+   depois de alguns segundos.
+========================================================== */
+
+const TEXTO_PERMITIR = "📷 Toque em \"Permitir\" pra liberar a câmera.";
+
+let dicaTimeout = null;
+
+async function acompanharPermissaoCamera(){
+
+    clearTimeout(dicaTimeout);
+
+    dicaTimeout = setTimeout(() => {
+
+        if(textoOverlay()?.textContent === "Abrindo câmera..."){
+
+            atualizarOverlay(`${TEXTO_PERMITIR} Se nada aparecer, confira se a câmera não está sendo usada por outro app.`);
+
+        }
+
+    }, 4000);
+
+    try{
+
+        const permissao = await navigator.permissions.query({ name: "camera" });
+
+        const aplicar = () => {
+
+            if(permissao.state === "prompt"){
+
+                atualizarOverlay(TEXTO_PERMITIR);
+
+            }
+
+            else if(permissao.state === "denied"){
+
+                mostrarErroCamera("NotAllowedError");
+
+            }
+
+            else if(permissao.state === "granted"){
+
+                atualizarOverlay("Abrindo câmera...");
+
+            }
+
+        };
+
+        aplicar();
+
+        permissao.onchange = () => {
+
+            // Ignora se a pessoa já saiu da tela de AR
+            if(document.getElementById("arLoadingOverlay")){
+
+                aplicar();
+
+            }
+
+        };
+
+    }
+
+    catch(error){
+
+        // Navegador sem suporte: fica só com a dica por tempo
+
+    }
+
+}
+
+const MENSAGENS_ERRO_CAMERA = {
+
+    NotAllowedError: "🚫 A câmera está bloqueada. Toque no cadeado ao lado do endereço do site, libere a Câmera e toque em \"Tentar de novo\".",
+
+    NotFoundError: "📷 Não encontramos nenhuma câmera neste aparelho.",
+
+    NotReadableError: "📷 A câmera está sendo usada por outro app. Feche o outro app e toque em \"Tentar de novo\"."
+
+};
+
+function mostrarErroCamera(nomeDoErro){
+
+    clearTimeout(dicaTimeout);
+
+    const overlay = document.getElementById("arLoadingOverlay");
+
+    if(!overlay){
+
+        return;
+
+    }
+
+    overlay.classList.remove("hidden");
+
+    document.getElementById("arSpinner")?.classList.add("hidden");
+
+    document.getElementById("arTentarDeNovo")?.classList.remove("hidden");
+
+    atualizarStatusMarcador("");
+
+    atualizarOverlay(
+
+        MENSAGENS_ERRO_CAMERA[nomeDoErro] ||
+
+        "😕 Não foi possível abrir a câmera. Toque em \"Tentar de novo\"."
+
+    );
+
+}
+
+function tentarDeNovo(){
+
+    document.getElementById("arSpinner")?.classList.remove("hidden");
+
+    document.getElementById("arTentarDeNovo")?.classList.add("hidden");
+
+    atualizarOverlay("Abrindo câmera...");
+
+    acompanharPermissaoCamera();
+
+    const iframe = document.getElementById("arFrame");
+
+    if(iframe){
+
+        // Recarrega a experiência AR (pede a câmera de novo)
+        iframe.src = "ar/pages/mindTest.html";
+
+    }
+
+}
+
+function textoOverlay(){
+
+    return document.getElementById("arLoadingTexto");
+
+}
+
+function atualizarOverlay(texto){
+
+    const elemento = textoOverlay();
+
+    if(elemento){
+
+        elemento.textContent = texto;
+
+    }
+
+}
+
+/* ==========================================================
    Esconde o overlay de carregamento (fica visível até a
    câmera avisar que já está de pé — ver "cameraReady" acima).
 ========================================================== */
 
 function esconderLoadingOverlay(){
+
+    clearTimeout(dicaTimeout);
 
     document
 
