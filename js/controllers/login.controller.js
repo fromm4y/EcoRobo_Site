@@ -5,7 +5,8 @@
 
 import {
 
-    login
+    login,
+    loginComGoogle
 
 }
 
@@ -28,7 +29,8 @@ import {
     showLoader,
     updateLoader,
     hideLoader,
-    bindPasswordToggle
+    bindPasswordToggle,
+    showToast
 
 }
 
@@ -57,6 +59,12 @@ export function initLoginController(){
     }
 
     bindPasswordToggle("togglePassword", "password");
+
+    document
+
+        .getElementById("googleLogin")
+
+        ?.addEventListener("click", handleGoogleLogin);
 
     const registerLink = document.getElementById("goToRegister");
 
@@ -201,5 +209,41 @@ function traduzirErro(message){
     }
 
     return "Não foi possível realizar o login.";
+
+}
+
+/* ==========================================================
+   Login com Google
+========================================================== */
+
+async function handleGoogleLogin(event){
+
+    event.preventDefault();
+
+    const botao = event.currentTarget;
+
+    botao.disabled = true;
+
+    const response = await loginComGoogle();
+
+    botao.disabled = false;
+
+    if(response.success){
+
+        navigate("home");
+
+        return;
+
+    }
+
+    // Fechar o popup não é erro: não precisa avisar
+    if(response.code === "auth/popup-closed-by-user" ||
+       response.code === "auth/cancelled-popup-request"){
+
+        return;
+
+    }
+
+    showToast(response.message, "error");
 
 }
