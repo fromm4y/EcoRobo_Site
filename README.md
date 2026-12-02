@@ -1,559 +1,169 @@
 # 🌱 EcoRobo
 
-> Transformando a conscientização ambiental em uma experiência interativa utilizando Inteligência Artificial, Realidade Aumentada e Gamificação.
+> Aprenda a reciclar e cuide da sua cidade: fotografe um resíduo, a IA diz o que é e onde descartar, e você aprende jogando.
 
 ![Status](https://img.shields.io/badge/status-em%20desenvolvimento-green)
-![Version](https://img.shields.io/badge/version-1.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-orange)
 
 ---
 
-# 📖 Sobre o Projeto
+## 📖 O que é
 
-O **EcoRobo** é uma plataforma web responsiva desenvolvida para incentivar a educação ambiental por meio da tecnologia.
+O **EcoRobo** é um app web (PWA) de educação ambiental pensado pra Barueri/SP. Ele tem dois propósitos:
 
-O projeto une Inteligência Artificial, Visão Computacional, Gamificação e Realidade Aumentada para transformar o simples ato de identificar um resíduo em uma experiência educativa e divertida.
+1. **Ensinar reciclagem** — a pessoa fotografa um resíduo, a IA (Google Gemini) identifica a categoria, mostra a lixeira certa, tempo de decomposição e dicas, e libera um **quiz**, um **minijogo** e uma experiência de **Realidade Aumentada**.
+2. **Cuidar da cidade** — mostra **onde descartar** (ecopontos e pontos de coleta de Barueri) e ajuda a **avisar a Prefeitura sobre lixo na rua**, montando a mensagem pronta pros canais oficiais da Ouvidoria (OUV Barueri).
 
-O usuário utiliza a câmera do dispositivo para fotografar um objeto. A Inteligência Artificial identifica automaticamente o tipo de resíduo e apresenta informações educativas, como tempo de decomposição, impacto ambiental e forma correta de descarte.
-
-Após o reconhecimento, o usuário poderá desbloquear experiências gamificadas, visualizar modelos em Realidade Aumentada e acompanhar seu progresso ambiental.
-
----
-
-# 🎯 Objetivo
-
-Criar uma plataforma capaz de incentivar hábitos sustentáveis utilizando tecnologias emergentes de forma acessível para qualquer dispositivo com navegador.
-
-O projeto busca transformar educação ambiental em uma experiência prática, visual e interativa.
+> ⚠️ O EcoRobo **não envia** a denúncia: ele prepara a mensagem e abre o canal oficial. Nunca dizemos que foi enviada.
 
 ---
 
-# 💡 Problema
+## ✨ Funcionalidades
 
-Grande parte da população possui dificuldade em identificar corretamente os resíduos recicláveis.
+| Tela | O que faz |
+|---|---|
+| **Login / Cadastro** | E-mail e senha ou Google (Firebase Auth) |
+| **Home** | Boas-vindas, estatísticas, atalhos "Cuide da sua cidade", últimos escaneamentos, notícias ambientais (G1, sorteadas a cada recarga) |
+| **Câmera → Resultado** | Foto comprimida no navegador → `POST /api/analisar-residuo` → categoria, lixeira, decomposição, dicas, quiz e botões de Jogo/AR |
+| **Quiz** | 3 perguntas sorteadas (de 5) por categoria; a nota vai pro perfil |
+| **Catálogo / Detalhe** | Tudo que a pessoa já escaneou, com filtro por categoria |
+| **Jogo** | Minijogo GDevelop (iframe) — abre direto na fase da categoria |
+| **Realidade Aumentada** | MindAR (iframe) com modelo 3D sobre um marcador |
+| **Onde descartar** | 27 pontos de Barueri (ecopontos, pilhas, eletrônicos), busca, filtros, "Como chegar" |
+| **Avisar sobre lixo** | Formulário → mensagem pronta → OUV, WhatsApp, e-mail, telefone ou compartilhar |
+| **Perfil** | Estatísticas, conquistas, nota do quiz, tema claro/escuro |
 
-Os principais desafios encontrados atualmente são:
-
-- descarte incorreto
-- pouca educação ambiental
-- campanhas pouco atrativas
-- baixo engajamento dos jovens
-- ausência de feedback imediato
-
-O EcoRobo busca resolver esses problemas utilizando Inteligência Artificial e elementos de jogos para incentivar o aprendizado.
-
----
-
-# 🚀 Tecnologias Utilizadas
-
-## Front-end
-
-- HTML5
-- CSS3
-- JavaScript
-- Bootstrap
+Funciona **offline** pra navegação (service worker com pré-cache); IA, notícias e Firestore precisam de internet.
 
 ---
 
-## Inteligência Artificial
+## 🧱 Stack
 
-- Google Gemini Vision API
-
-Responsável por:
-
-- identificar resíduos
-- classificar categorias
-- retornar informações ambientais
-
----
-
-## Jogos
-
-- GDevelop
-
-Responsável pelo desenvolvimento dos minigames educativos.
-
-Os jogos serão exportados para HTML5 e incorporados diretamente na plataforma.
+- **Front-end:** HTML, CSS e JavaScript puro (ES modules), SPA sem framework e sem build
+- **Back-end:** funções serverless da **Vercel** em `api/`
+  - `api/analisar-residuo.js` — proxy pro Gemini (`gemini-2.5-flash`); a chave fica só no servidor
+  - `api/noticias.js` — RSS do G1 com cache de 10 min
+- **Firebase** (projeto `ecorobo-7361a`, SDK via CDN gstatic 11.9.1): Auth + Firestore (plano Spark, **sem Storage** — fotos vão em base64 no próprio documento)
+- **Jogos:** GDevelop exportado em HTML5 (`game/`)
+- **AR:** MindAR + Three.js (`ar/`)
 
 ---
 
-## Realidade Aumentada
+## 🗂 Estrutura
 
-- Unity
-- Unity WebGL
-
-Responsável por apresentar experiências imersivas relacionadas ao resíduo identificado.
-
----
-
-## Banco de Dados
-
-Durante o protótipo:
-
-- LocalStorage
-
-Possível evolução:
-
-- Firebase
-- Supabase
-
----
-
-# 📱 Plataforma
-
-O EcoRobo será desenvolvido como uma aplicação web responsiva.
-
-Características:
-
-- funciona em computadores
-- funciona em tablets
-- funciona em celulares
-- pode ser instalado como PWA (Progressive Web App)
-
-Não será necessário instalar um aplicativo pela Play Store.
-
----
-
-# 👥 Público-alvo
-
-- estudantes
-- escolas
-- professores
-- projetos ambientais
-- usuários interessados em sustentabilidade
-
-Faixa etária recomendada:
-
-10 a 35 anos.
-
----
-
-# 🎮 Fluxo Geral do Sistema
-
-```text
-Login
-
-↓
-
-Home
-
-↓
-
-Abrir câmera
-
-↓
-
-Fotografar resíduo
-
-↓
-
-Gemini identifica
-
-↓
-
-Resultado
-
-↓
-
-Salvar no catálogo
-
-↓
-
-Abrir experiência
-
-├── Minigame
-└── Realidade Aumentada
-
-↓
-
-Receber XP
-
-↓
-
-Subir de nível
 ```
-
----
-
-# 🧠 Fluxo da Inteligência Artificial
-
-```text
-Usuário
-
-↓
-
-Captura foto
-
-↓
-
-Gemini Vision API
-
-↓
-
-Reconhecimento
-
-↓
-
-JSON
-
-↓
-
-Sistema
-
-↓
-
-Tela de Resultado
-```
-
----
-
-# 📂 Funcionalidades
-
-## Login
-
-O usuário poderá acessar a plataforma utilizando e-mail e senha.
-
-O sistema armazenará:
-
-- nível
-- experiência
-- progresso
-- resíduos encontrados
-
----
-
-## Home
-
-Tela principal contendo:
-
-- resumo do progresso
-- quantidade de resíduos encontrados
-- nível atual
-- XP
-- notícias ambientais
-- acesso rápido às funcionalidades
-
----
-
-## Scanner
-
-Permite abrir a câmera do dispositivo para fotografar resíduos.
-
-Fluxo:
-
-```text
-Abrir câmera
-
-↓
-
-Capturar foto
-
-↓
-
-Enviar para IA
-
-↓
-
-Receber classificação
-
-↓
-
-Exibir resultado
-```
-
----
-
-## Resultado
-
-Após a identificação serão exibidos:
-
-- nome do objeto
-- categoria
-- confiança da IA
-- tempo de decomposição
-- impacto ambiental
-- reciclagem
-- XP recebido
-
-Além disso, serão disponibilizados dois botões:
-
-- Explorar em Realidade Aumentada
-- Jogar Minigame
-
----
-
-## Catálogo
-
-Armazena todos os resíduos identificados pelo usuário.
-
-Cada item conterá:
-
-- imagem
-- nome
-- categoria
-- descrição
-- impacto ambiental
-- reciclagem
-- data do reconhecimento
-
----
-
-## Minigames
-
-Após identificar um resíduo, o usuário poderá iniciar um jogo desenvolvido no GDevelop.
-
-O jogo seguirá o estilo:
-
-- endless runner
-- inspirado em Subway Surfers
-- ambientação sustentável
-
-O objetivo será coletar resíduos corretamente enquanto evita obstáculos.
-
----
-
-## Realidade Aumentada
-
-Cada resíduo identificado poderá ser explorado em uma experiência interativa.
-
-A experiência será desenvolvida utilizando Unity WebGL.
-
----
-
-## Perfil
-
-O usuário poderá acompanhar:
-
-- nível
-- XP
-- resíduos identificados
-- conquistas
-- estatísticas
-
----
-
-# 🗂 Estrutura do Projeto
-
-```text
-EcoRobo/
-
-assets/
-
-css/
-
-fonts/
-
-icons/
-
-images/
-
+index.html            shell da SPA (#app) + registro do service worker
+service-worker.js     cache offline (network-first + pré-cache)
+manifest.json         PWA
+pages/*.html          conteúdo de cada tela (carregado pelo router)
+css/*.css             um CSS por tela + style/variables/components
+components/*.html     navbar, bottom nav, loader...
 js/
-
-pages/
-
-components/
-
-services/
-
-models/
-
+  app.js              inicialização + mapa página → controller
+  router.js           rotas, CSS por página, páginas protegidas
+  navigation.js       pilha do botão "voltar" (sessionStorage)
+  controllers/        um controller por tela (initXController)
+  data/               quiz.js, pontos_descarte.js (dados locais)
+  quiz.js             componente do quiz
+  experiencias.js     botões Jogo/AR + voltar pra origem certa
+  state/app_state.js  cache de usuário/catálogo na sessão
+models/               UserModel, WasteModel, StatisticsModel...
+services/             firebase_service, firestore_service, gemini_service...
 utils/
-
-game/
-
-ar/
-
-docs/
-
-README.md
+  categories.js       ⭐ fonte única das categorias
+  html.js             escaparHtml()
+  constants.js        conquistas, cenas do jogo...
+  statistics_helper.js
+api/                  funções serverless (Vercel)
+ar/                   AR do Miguel (MindAR)
+game/                 export do GDevelop
+firestore.rules       regras de segurança
+firestore.indexes.json
 ```
 
----
+### Como adicionar uma tela
 
-# 🔌 Integrações
-
-## Google Gemini
-
-Responsável por:
-
-- reconhecimento do lixo
-- classificação
-- retorno das informações ambientais
-
-A chamada real acontece via backend/proxy (`api/analisar-residuo.js`,
-formato de função serverless da Vercel) — o front-end nunca chama o
-Gemini nem guarda a chave da API diretamente. Ver seção
-"⚙️ Configuração do Backend" abaixo.
+1. `pages/x.html` + `css/x.css`
+2. `js/controllers/x.controller.js` exportando `initXController`
+3. Rota e CSS em `js/router.js` (e em `protectedPages` se exigir login)
+4. Registrar em `pageControllers` no `js/app.js`
+5. Incluir os arquivos em `APP_FILES` no `service-worker.js` e subir o `CACHE_NAME`
 
 ---
 
-# ⚙️ Configuração do Backend (Gemini)
+## ♻️ Categorias
 
-A tela de Câmera/Resultado usa um endpoint próprio,
-`POST /api/analisar-residuo`, que recebe a foto do usuário, chama a
-API do Gemini com a chave guardada só no servidor, e devolve o
-resultado já no formato que a tela de Resultado espera.
+Fonte única: **`utils/categories.js`**. Toda comparação usa a **chave canônica** (`plastic`, `metal`, `glass`, `paper`, `organic`); o rótulo em português (`Plástico`...) é só pra tela e é o que fica salvo no campo `category` do Firestore (itens novos também ganham `categoryKey`).
 
-**Passos pra rodar/deployar com a IA real funcionando:**
+| Chave | Rótulo | Lixeira | CO₂/item* | Jogo |
+|---|---|---|---|---|
+| `plastic` | Plástico | Vermelho | 1,5 kg | Praia |
+| `metal` | Metal | Amarelo | 2 kg | Ferro velho |
+| `glass` | Vidro | Verde | 0,3 kg | Fundo do Mar |
+| `paper` | Papel | Azul | 0,9 kg | *(falta)* |
+| `organic` | Orgânico | Marrom | 0,1 kg | *(falta)* |
 
-1. Gere uma chave em [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
-2. Copie `.env.example` para `.env` e preencha `GEMINI_API_KEY` (esse
-   arquivo é ignorado pelo git — a chave nunca deve ser commitada).
-3. Deploy na [Vercel](https://vercel.com): importe o repositório e,
-   em *Project Settings → Environment Variables*, adicione
-   `GEMINI_API_KEY` com o mesmo valor. A Vercel detecta o arquivo
-   `api/analisar-residuo.js` automaticamente e publica o endpoint,
-   sem passo de build.
-4. Se preferir Netlify Functions ou um servidor Node/Express próprio
-   em vez da Vercel, o arquivo `api/analisar-residuo.js` concentra
-   toda a lógica (prompt, schema de resposta, tratamento de erro) —
-   só muda o formato de exportação da função (`handler(req, res)`
-   é o padrão da Vercel; Netlify e Express usam assinaturas um pouco
-   diferentes).
+\* estimativa educativa.
 
-Sem a `GEMINI_API_KEY` configurada, o endpoint responde com erro
-claro (500) e a tela de Resultado mostra o estado de erro amigável
-("Não conseguimos identificar esse resíduo, tente outra foto."), em
-vez de travar ou ficar em branco.
+`normalizarCategoria()` aceita qualquer grafia ("plastico", "Plastic", "PLÁSTICO") — se o Gemini variar, nada quebra.
 
-## ⚠️ Como rodar localmente (importante)
-
-**Não abra o projeto via Live Server (VS Code) ou qualquer outra
-extensão de preview estático.** Elas só servem arquivos estáticos —
-não executam a pasta `api/`. Qualquer `POST` pra
-`/api/analisar-residuo` feito a partir de algo como
-`http://127.0.0.1:5500` cai no vazio (erro `405 Method Not Allowed`),
-porque não existe backend nenhum rodando naquela porta pra atender a
-requisição.
-
-Pra testar a IA de verdade, use sempre um destes dois:
-
-- **Local, com backend real**: `npm i -g vercel` (uma vez só) e depois
-  `vercel dev` na raiz do projeto — isso sobe um servidor local que
-  executa tanto os arquivos estáticos quanto a pasta `api/`, lendo o
-  `.env` local (confirme que o `.env` está na raiz do projeto, não
-  dentro de `api/`, e que a variável se chama exatamente
-  `GEMINI_API_KEY`, igual ao `.env.example`).
-- **Produção**: o domínio publicado na Vercel (ex:
-  `https://seu-projeto.vercel.app`), que já roda a pasta `api/` de
-  verdade.
-
-## 🔎 Índices compostos do Firestore
-
-As consultas de "últimos escaneamentos" (`getUserWaste`) e "jogos"
-(`getGames`) filtram por `userId` e ordenam por `createdAt` ao mesmo
-tempo — o Firestore exige um índice composto pra esse tipo de
-consulta, senão as telas de Home/Perfil/Catálogo mostram
-`FirebaseError: The query requires an index` no console.
-
-Duas formas de resolver:
-
-- **Manual**: o próprio erro no console do navegador traz um link
-  pronto pra criar o índice — clique nele e confirme em "Criar
-  índice" no Firebase Console (leva alguns minutos pra ficar pronto).
-- **Via código** (recomendado, evita repetir isso a cada ambiente
-  novo): os dois índices já estão declarados em
-  `firestore.indexes.json`. Com a
-  [Firebase CLI](https://firebase.google.com/docs/cli) instalada
-  (`npm i -g firebase-tools` ou use `npx firebase-tools`, sem
-  instalar nada globalmente) e logada (`firebase login`), rode:
-
-  ```bash
-  npx firebase-tools deploy --only firestore:indexes
-  ```
-
-  na raiz do projeto. Esse é o único comando de deploy necessário —
-  o projeto não usa Firebase Storage (ver seção abaixo), então não
-  há regra de Storage pra publicar.
-
-## 🖼 Imagens (foto de resíduo e de perfil) — sem Firebase Storage
-
-O projeto usa o Firestore no plano gratuito (Spark), que não inclui
-Firebase Storage (esse exige o plano pago Blaze). Por isso, as fotos
-não sobem pra um bucket: elas são comprimidas no próprio navegador
-(`utils/image_compressor.js`, via `<canvas>`) e salvas como texto
-base64 direto dentro do documento no Firestore:
-
-- foto do resíduo escaneado → campo `imageUrl` do documento em
-  `wastes` (o nome do campo continuou `imageUrl` por compatibilidade
-  com o resto do código, mesmo guardando um base64 e não uma URL).
-- foto de perfil → campo `photoUrl` do documento em `users`.
-
-Como o Firestore tem limite de 1MB por documento, a compressão
-reduz a imagem pra no máximo 600px no maior lado (400px pra foto de
-perfil) e qualidade JPEG reduzida, sempre verificando se o resultado
-ficou bem abaixo desse limite antes de salvar.
-
-## 🔐 Login social (Google, etc.) — domínios autorizados
-
-O login hoje é só e-mail/senha, então o aviso `The current domain is
-not authorized for OAuth operations` (visto rodando em
-`127.0.0.1`) pode ser ignorado por enquanto — ele só vira erro de
-verdade se algum dia usarmos `signInWithPopup`/`signInWithRedirect`
-(login social). Se isso for implementado, adicionar `127.0.0.1` e
-`localhost` em **Firebase Console → Authentication → Settings →
-Authorized domains**.
+**Categoria nova:** `utils/categories.js` → `CATEGORIAS_VALIDAS` em `api/analisar-residuo.js` → (opcional) `GAME_SCENE_BY_CATEGORY`, `MODELO_POR_CATEGORIA` em `ar/scripts/ar.js` e `js/data/quiz.js`.
 
 ---
 
-## GDevelop
+## 🔥 Firebase
 
-Responsável pelos minigames.
+- **Coleções:** `users/{uid}` (perfil + `statistics` + configurações), `wastes/{id}` e `games/{id}` (com campo `userId`)
+- **Regras** (`firestore.rules`): cada pessoa só lê/escreve os próprios dados; foto até ~1 MB; o resto é negado
+- **Índices** (`firestore.indexes.json`): `userId` + `createdAt desc` em `wastes` e `games`
 
-Exportado em HTML5.
+Publicar regras e índices:
 
-Incorporado via iframe.
+```bash
+npx firebase-tools deploy --only firestore:rules,firestore:indexes
+```
 
----
-
-## Unity
-
-Responsável pela experiência em Realidade Aumentada.
-
-Exportado para WebGL.
+No Console: ative **E-mail/senha** e **Google** em *Authentication → Sign-in method* e adicione o domínio da Vercel (e `localhost`) em *Authorized domains*.
 
 ---
 
-# 🌎 Categorias Reconhecidas
+## ⚙️ Rodando o projeto
 
-O sistema reconhecerá inicialmente cinco categorias.
+1. Gere uma chave em [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
+2. Copie `.env.example` → `.env` e preencha `GEMINI_API_KEY` (nunca commitar)
+3. Rode com backend de verdade:
 
-- Plástico
-- Papel
-- Metal
-- Vidro
-- Orgânico
+```bash
+npx vercel dev
+```
 
----
+> ❌ **Live Server / preview estático não funciona** pra IA: ele não executa `api/` e o `POST` dá 405.
 
-# 🎯 Gamificação
-
-O sistema contará com:
-
-- XP
-- níveis
-- conquistas
-- catálogo
-- histórico
-- progresso ambiental
+**Deploy:** importe o repo na [Vercel](https://vercel.com) e adicione `GEMINI_API_KEY` em *Environment Variables*. Não tem passo de build.
 
 ---
 
-# 🔒 Futuras Melhorias
+## 👥 Time
 
-- autenticação Firebase
-- ranking online
-- desafios semanais
-- missões diárias
-- mapa de reciclagem
-- compartilhamento de conquistas
-- novas categorias de resíduos
-- integração com coleta seletiva
+| Pessoa | Frente |
+|---|---|
+| **May** | Programação e melhorias do app |
+| **Nicolas** | Jogos (GDevelop) |
+| **Miguel** | Realidade Aumentada (ver `ar/PENDENCIAS.md`) |
+| **Vinicius** | Conteúdo e comunidade (pontos de descarte, textos) |
 
 ---
 
-# 📄 Licença
+## 🚧 Próximos passos
 
-Projeto desenvolvido para fins acadêmicos e de pesquisa.
+- Fases de **Papel** e **Orgânico** no jogo
+- **5 marcadores + 5 modelos `.glb`** na AR (hoje só o de teste)
+- Ícones reais do PWA
+- Confirmar horários dos ecopontos
+- Testes em celular de verdade (câmera, toque, AR com `ar/marcador-teste.png`)
 
-Todos os direitos reservados aos autores do projeto EcoRobo.
+---
+
+## 📄 Licença
+
+MIT — ver [LICENSE](LICENSE).

@@ -358,9 +358,10 @@
 
 }
 
-/* ---------------- Acento por categoria ---------------- */
+/* ---------------- Acento por categoria ----------------
+   data-category = chave canônica (utils/categories.js) */
 
-.catalog-card[data-category="Plástico"]{
+.catalog-card[data-category="plastic"]{
 
     border-left-color:#4C956C;
 
@@ -368,7 +369,7 @@
 
 }
 
-.catalog-card[data-category="Metal"]{
+.catalog-card[data-category="metal"]{
 
     border-left-color:#78909C;
 
@@ -376,7 +377,7 @@
 
 }
 
-.catalog-card[data-category="Vidro"]{
+.catalog-card[data-category="glass"]{
 
     border-left-color:#4FC3F7;
 
@@ -384,7 +385,7 @@
 
 }
 
-.catalog-card[data-category="Papel"]{
+.catalog-card[data-category="paper"]{
 
     border-left-color:#A67C52;
 
@@ -392,7 +393,7 @@
 
 }
 
-.catalog-card[data-category="Orgânico"]{
+.catalog-card[data-category="organic"]{
 
     border-left-color:#8E5A2B;
 

@@ -7,6 +7,27 @@
 
 import {
 
+    escaparHtml
+
+}
+
+from
+
+"../../utils/html.js";
+
+import {
+
+    normalizarCategoria,
+    rotuloCategoria
+
+}
+
+from
+
+"../../utils/categories.js";
+
+import {
+
     renderNavbar,
     renderFooter,
     createCatalogCard,
@@ -250,25 +271,34 @@ function renderizarFiltros(){
 
     }
 
-    const categorias = [
+    // Um chip por categoria, agrupado pela chave canônica:
+    // "Plástico" e "plastico" (itens antigos) viram um chip só.
+    // Categoria desconhecida vira chip próprio com o texto cru.
+    const chips = new Map([["Todos", "Todos"]]);
 
-        "Todos",
+    itensCatalogo.forEach(item => {
 
-        ...new Set(itensCatalogo.map(item => item.category))
+        const chave = chaveFiltro(item.category);
 
-    ];
+        if(!chips.has(chave)){
+
+            chips.set(chave, rotuloCategoria(item.category));
+
+        }
+
+    });
 
     container.innerHTML =
 
-        categorias
+        [...chips]
 
-        .map(categoria => `
+        .map(([chave, rotulo]) => `
 
             <button
-                class="filter-chip ${categoria === filtroAtual ? "active" : ""}"
-                data-filter="${categoria}">
+                class="filter-chip ${chave === filtroAtual ? "active" : ""}"
+                data-filter="${escaparHtml(chave)}">
 
-                ${categoria}
+                ${escaparHtml(rotulo)}
 
             </button>
 
@@ -302,6 +332,14 @@ function renderizarFiltros(){
 
 }
 
+/* Chave usada nos filtros: canônica se reconhecida, senão o
+   próprio texto (pra não sumir item com categoria estranha) */
+function chaveFiltro(categoria){
+
+    return normalizarCategoria(categoria) || String(categoria ?? "");
+
+}
+
 /* ==========================================================
    Cards
 ========================================================== */
@@ -322,13 +360,13 @@ function renderizarCards(){
 
         ? itensCatalogo
 
-        : itensCatalogo.filter(item => item.category === filtroAtual);
+        : itensCatalogo.filter(item => chaveFiltro(item.category) === filtroAtual);
 
     if(itens.length === 0){
 
         grid.innerHTML =
 
-            `<p class="catalog-filter-empty">Nenhum item de ${filtroAtual} ainda.</p>`;
+            `<p class="catalog-filter-empty">Nenhum item de ${escaparHtml(rotuloCategoria(filtroAtual))} ainda.</p>`;
 
         return;
 

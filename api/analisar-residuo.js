@@ -31,10 +31,10 @@ const MENSAGEM_ERRO_PADRAO =
 /* ==========================================================
    Categorias aceitas
 
-   Precisam bater com as chaves usadas no front-end
-   (GAME_SCENE_BY_CATEGORY e CATEGORY_STATS_KEY em
-   utils/constants.js, quiz em js/data/quiz.js e modelos da
-   AR em ar/scripts/ar.js).
+   São os rótulos de utils/categories.js (fonte única no
+   front-end). O front normaliza a resposta com
+   normalizarCategoria(), então variações de grafia não
+   quebram nada — mas categoria NOVA precisa entrar nos dois.
 ========================================================== */
 
 const CATEGORIAS_VALIDAS = [

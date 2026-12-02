@@ -24,6 +24,16 @@ from
 
 "./data/quiz.js";
 
+import {
+
+    normalizarCategoria
+
+}
+
+from
+
+"../utils/categories.js";
+
 /* ==========================================================
    Ponto de entrada
 
@@ -39,7 +49,7 @@ export function iniciarQuiz(container, categoria, opcoes = {}){
 
     }
 
-    const banco = QUIZ_POR_CATEGORIA[categoria];
+    const banco = QUIZ_POR_CATEGORIA[normalizarCategoria(categoria)];
 
     if(!banco || banco.length === 0){
 

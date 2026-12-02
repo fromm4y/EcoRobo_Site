@@ -33,6 +33,16 @@ from
 
 "./navigation.js";
 
+import {
+
+    rotuloCategoria
+
+}
+
+from
+
+"../utils/categories.js";
+
 /* ==========================================================
    De onde a pessoa abriu o Jogo/AR
 
@@ -67,9 +77,13 @@ export function voltarDaExperiencia(){
 
 }
 
-export function configurarBotoesExperiencia(category){
+export function configurarBotoesExperiencia(categoriaRecebida){
 
     const origem = getCurrentPage();
+
+    // Rótulo oficial ("Plástico"), seja qual for a grafia que
+    // chegou — é o que o MODELO_POR_CATEGORIA da AR espera
+    const category = rotuloCategoria(categoriaRecebida);
 
     ligar("btnGame", () => {
 
