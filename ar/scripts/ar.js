@@ -107,9 +107,12 @@ export async function iniciarAR() {
     // Câmera negada, sem câmera ou em uso por outro app: avisa
     // o app pai pra mostrar uma mensagem em vez de ficar
     // "Abrindo câmera..." pra sempre (ver ar.controller.js)
-    console.error(error);
+    // O MindAR rejeita SEM dizer o motivo (error vem vazio), por
+    // isso a mensagem explícita. O app pai descobre o motivo
+    // pelo estado da permissão (ver mostrarErroCamera).
+    console.error("[AR] A câmera não abriu.", error ?? "(o MindAR não informa o motivo)");
 
-    avisarApp({ ecoRoboStatus: "cameraError", erro: error?.name || "Erro" });
+    avisarApp({ ecoRoboStatus: "cameraError", erro: error?.name || "Desconhecido" });
 
     return;
 

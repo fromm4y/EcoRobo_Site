@@ -188,7 +188,7 @@ function tratarMensagemDoAR(event, iframe, categoria){
 
     if(status === "cameraError"){
 
-        mostrarErroCamera(event.data?.erro);
+        descobrirMotivoEMostrarErro(event.data?.erro);
 
         return;
 
@@ -306,9 +306,56 @@ const MENSAGENS_ERRO_CAMERA = {
 
     NotFoundError: "📷 Não encontramos nenhuma câmera neste aparelho.",
 
-    NotReadableError: "📷 A câmera está sendo usada por outro app. Feche o outro app e toque em \"Tentar de novo\"."
+    NotReadableError: "📷 A câmera está sendo usada por outro app. Feche o outro app e toque em \"Tentar de novo\".",
+
+    SemResposta: "📷 A câmera não foi liberada. Toque em \"Tentar de novo\" e depois em \"Permitir\"."
 
 };
+
+/* O MindAR não informa por que a câmera falhou. Quando o motivo
+   vem desconhecido, pergunta ao navegador o estado da
+   permissão pra mostrar a mensagem certa. */
+async function descobrirMotivoEMostrarErro(nomeDoErro){
+
+    if(MENSAGENS_ERRO_CAMERA[nomeDoErro]){
+
+        mostrarErroCamera(nomeDoErro);
+
+        return;
+
+    }
+
+    try{
+
+        const permissao = await navigator.permissions.query({ name: "camera" });
+
+        if(permissao.state === "denied"){
+
+            mostrarErroCamera("NotAllowedError");
+
+            return;
+
+        }
+
+        if(permissao.state === "prompt"){
+
+            mostrarErroCamera("SemResposta");
+
+            return;
+
+        }
+
+    }
+
+    catch(error){
+
+        // Navegador sem Permissions API: cai na mensagem genérica
+
+    }
+
+    mostrarErroCamera(nomeDoErro);
+
+}
 
 function mostrarErroCamera(nomeDoErro){
 
