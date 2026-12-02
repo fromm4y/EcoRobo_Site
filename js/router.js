@@ -36,7 +36,11 @@ const routes = {
 
     ar: "pages/ar.html",
 
-    itemDetail: "pages/item-detail.html"
+    itemDetail: "pages/item-detail.html",
+
+    descarte: "pages/descarte.html",
+
+    aviso: "pages/aviso.html"
 
 };
 
@@ -48,7 +52,9 @@ const protectedPages = [
     "profile",
     "game",
     "ar",
-    "itemDetail"
+    "itemDetail",
+    "descarte",
+    "aviso"
 ];
 
 const styles = {
@@ -72,6 +78,10 @@ const styles = {
     ar: "css/ar.css",
 
     itemDetail: "css/result.css",
+
+    descarte: "css/descarte.css",
+
+    aviso: "css/aviso.css",
 
     variables:"css/variables.css",
 

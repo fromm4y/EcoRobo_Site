@@ -236,7 +236,9 @@ function atualizarEstatisticas(statistics){
         ["profileTotalScans", statistics?.totalScans || 0],
         ["profileGamesPlayed", statistics?.totalGames || 0],
         ["profileCo2Saved", `${statistics?.co2Saved || 0} kg`],
-        ["profileFavoriteWaste", statistics?.favoriteWasteType || "-"]
+        ["profileFavoriteWaste", statistics?.favoriteWasteType || "-"],
+        ["profileQuizRounds", statistics?.quizRounds || 0],
+        ["profileQuizAccuracy", formatarAcertosQuiz(statistics)]
 
     ];
 
@@ -255,6 +257,23 @@ function atualizarEstatisticas(statistics){
     renderizarConquistas(statistics?.unlockedAchievements || []);
 
     renderizarGrafico(statistics?.dailyStats || []);
+
+}
+
+/* Percentual de acertos ("89%") ou "-" se ainda não fez quiz */
+function formatarAcertosQuiz(statistics){
+
+    const respondidas = statistics?.quizAnswered || 0;
+
+    if(respondidas === 0){
+
+        return "-";
+
+    }
+
+    const certas = statistics?.quizCorrect || 0;
+
+    return `${Math.round((certas / respondidas) * 100)}%`;
 
 }
 

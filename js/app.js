@@ -12,6 +12,8 @@ import { initializeComponents, renderLoader, renderModal } from "./components.js
 
 import { initTheme } from "./theme.js";
 
+import { auth } from "../services/firebase_service.js";
+
 import { initLoginController } from "./controllers/login.controller.js";
 import { initRegisterController } from "./controllers/register.controller.js";
 import { initHomeController } from "./controllers/home.controller.js";
@@ -22,6 +24,8 @@ import { initProfileController } from "./controllers/profile.controller.js";
 import { initGameController } from "./controllers/game.controller.js";
 import { initItemDetailController } from "./controllers/item-detail.controller.js";
 import { initArController } from "./controllers/ar.controller.js";
+import { initDescarteController } from "./controllers/descarte.controller.js";
+import { initAvisoController } from "./controllers/aviso.controller.js";
 
 const pageControllers = {
     login: initLoginController,
@@ -34,6 +38,8 @@ const pageControllers = {
     game: initGameController,
     itemDetail: initItemDetailController,
     ar: initArController,
+    descarte: initDescarteController,
+    aviso: initAvisoController,
 };
 
 document.addEventListener("pageChanged", (event) => {
@@ -74,7 +80,7 @@ class EcoRoboApp {
 
         await renderModal();
 
-        this.loadInitialPage();
+        await this.loadInitialPage();
 
     }
 
@@ -104,7 +110,9 @@ class EcoRoboApp {
        Primeira página
     ====================================================== */
 
-    loadInitialPage() {
+    async loadInitialPage() {
+
+        await this.validarSessao();
 
         const loggedUser = localStorage.getItem("ecorobo_user");
 
@@ -117,6 +125,45 @@ class EcoRoboApp {
         else {
 
             navigate("login");
+
+        }
+
+    }
+
+    /* ======================================================
+       Valida a sessão salva
+
+       O "ecorobo_user" do localStorage é só um cache. Se o
+       Firebase não tiver uma sessão válida (sessão expirada,
+       conta apagada ou troca de projeto do Firebase), o cache
+       é descartado e a pessoa volta pro login — em vez de
+       entrar na Home "logada" com tudo dando erro.
+    ====================================================== */
+
+    async validarSessao() {
+
+        try {
+
+            // Espera o Firebase restaurar a sessão do navegador
+            await auth.authStateReady();
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+        }
+
+        const salvo = JSON.parse(localStorage.getItem("ecorobo_user") || "null");
+
+        const atual = auth.currentUser;
+
+        if (salvo && (!atual || (salvo.uid && salvo.uid !== atual.uid))) {
+
+            localStorage.removeItem("ecorobo_user");
+
+            sessionStorage.clear();
 
         }
 

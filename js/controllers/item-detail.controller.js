@@ -48,13 +48,13 @@ from
 
 import {
 
-    GAME_CATEGORIES
+    configurarBotoesExperiencia
 
 }
 
 from
 
-"../../utils/constants.js";
+"../experiencias.js";
 
 /* ==========================================================
    Chave usada pelo Catálogo pra passar qual item abrir (mesmo
@@ -121,7 +121,7 @@ async function carregarItem(){
 
     preencherTela(item);
 
-    configurarBotaoAcao(item.category);
+    configurarBotoesExperiencia(item.category);
 
 }
 
@@ -246,54 +246,6 @@ function normalizarConfianca(valor){
         : numero;
 
     return Math.round(percentual);
-
-}
-
-/* ==========================================================
-   Botão de Ação (Jogo x Realidade Aumentada)
-
-   Mesma regra usada em result.controller.js: categorias em
-   GAME_CATEGORIES levam pro Jogo, o resto leva pra tela de AR
-   (ver ar.controller.js).
-========================================================== */
-
-function configurarBotaoAcao(category){
-
-    const botao = document.getElementById("btnAction");
-
-    if(!botao){
-
-        return;
-
-    }
-
-    const ehJogo = GAME_CATEGORIES.includes(category);
-
-    botao.textContent =
-
-        ehJogo
-
-        ? "🎮 Jogar Minigame"
-
-        : "🥽 Ver em Realidade Aumentada";
-
-    botao.addEventListener("click", () => {
-
-        if(ehJogo){
-
-            sessionStorage.setItem("gameCategory", category);
-
-        }
-
-        else{
-
-            sessionStorage.setItem("arCategory", category);
-
-        }
-
-        navigate(ehJogo ? "game" : "ar");
-
-    });
 
 }
 

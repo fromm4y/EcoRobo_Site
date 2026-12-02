@@ -1,0 +1,287 @@
+<!-- ==========================================================
+     EcoRobo
+     Avisar sobre lixo na rua (descarte irregular)
+========================================================== -->
+
+<div id="navbar-container"></div>
+
+<div class="aviso-page">
+
+    <!-- ==========================================
+         Cabeçalho
+    =========================================== -->
+
+    <section class="aviso-header">
+
+        <h1>📢 Avisar sobre lixo</h1>
+
+        <p>
+
+            Viu lixo acumulado na rua? Preencha abaixo e o EcoRobo monta a mensagem
+            pra você mandar pra Prefeitura de Barueri.
+
+        </p>
+
+    </section>
+
+    <!-- ==========================================
+         Como funciona (transparência)
+    =========================================== -->
+
+    <section class="aviso-alerta">
+
+        <strong>ℹ️ Como funciona</strong>
+
+        <p>
+
+            O EcoRobo <strong>não envia</strong> o aviso sozinho: ele prepara a mensagem
+            e <strong>você</strong> envia pelo canal oficial da Prefeitura. Nada do que
+            você preencher aqui fica salvo no app.
+
+        </p>
+
+    </section>
+
+    <!-- ==========================================
+         Formulário
+    =========================================== -->
+
+    <form id="avisoForm" class="aviso-form" novalidate>
+
+        <!-- Foto -->
+
+        <div class="aviso-campo">
+
+            <span class="aviso-label">📷 Foto do local <small>(opcional)</small></span>
+
+            <label for="avisoFoto" class="aviso-foto">
+
+                <img id="avisoFotoPreview" class="hidden" alt="Prévia da foto do local">
+
+                <span id="avisoFotoTexto">Toque pra tirar ou escolher uma foto</span>
+
+            </label>
+
+            <input id="avisoFoto" type="file" accept="image/*" capture="environment" class="aviso-file">
+
+            <small class="aviso-dica">
+
+                🙈 Evite fotografar pessoas e placas de carro.
+
+            </small>
+
+        </div>
+
+        <!-- Endereço -->
+
+        <div class="aviso-campo">
+
+            <label for="avisoEndereco" class="aviso-label">Endereço ou rua *</label>
+
+            <input id="avisoEndereco" class="aviso-input" type="text" autocomplete="street-address" placeholder="Ex.: Rua das Flores, 120" required>
+
+            <button id="avisoLocalizacao" type="button" class="aviso-botao-texto">
+
+                📍 Adicionar minha localização no mapa
+
+            </button>
+
+            <small id="avisoLocalizacaoStatus" class="aviso-dica"></small>
+
+        </div>
+
+        <!-- Bairro -->
+
+        <div class="aviso-campo">
+
+            <label for="avisoBairro" class="aviso-label">Bairro *</label>
+
+            <input id="avisoBairro" class="aviso-input" type="text" placeholder="Ex.: Jardim Belval" required>
+
+        </div>
+
+        <!-- Referência -->
+
+        <div class="aviso-campo">
+
+            <label for="avisoReferencia" class="aviso-label">Ponto de referência</label>
+
+            <input id="avisoReferencia" class="aviso-input" type="text" placeholder="Ex.: em frente à padaria">
+
+        </div>
+
+        <!-- Tipo -->
+
+        <div class="aviso-campo">
+
+            <label for="avisoTipo" class="aviso-label">Tipo de resíduo *</label>
+
+            <select id="avisoTipo" class="aviso-input" required>
+
+                <option value="">Selecione...</option>
+                <option>Plástico</option>
+                <option>Papel</option>
+                <option>Vidro</option>
+                <option>Metal</option>
+                <option>Orgânico</option>
+                <option>Entulho</option>
+                <option>Vários tipos misturados</option>
+                <option>Outros</option>
+
+            </select>
+
+        </div>
+
+        <!-- Descrição -->
+
+        <div class="aviso-campo">
+
+            <label for="avisoDescricao" class="aviso-label">Descrição *</label>
+
+            <textarea id="avisoDescricao" class="aviso-input" rows="3" placeholder="Ex.: sacos de lixo e móveis velhos na calçada há vários dias" required></textarea>
+
+        </div>
+
+        <!-- Data -->
+
+        <div class="aviso-campo">
+
+            <label for="avisoData" class="aviso-label">Data em que você viu *</label>
+
+            <input id="avisoData" class="aviso-input" type="date" required>
+
+        </div>
+
+    </form>
+
+    <!-- ==========================================
+         Prévia da mensagem
+    =========================================== -->
+
+    <section class="aviso-previa-card">
+
+        <h3>✉️ Prévia da mensagem</h3>
+
+        <pre id="avisoPrevia" class="aviso-previa"></pre>
+
+        <p id="avisoFaltando" class="aviso-faltando"></p>
+
+    </section>
+
+    <!-- ==========================================
+         Enviar pelo canal oficial
+    =========================================== -->
+
+    <section class="aviso-acoes">
+
+        <h3>📨 Escolha como enviar</h3>
+
+        <div class="aviso-recomendado">
+
+            <span class="aviso-tag">⭐ Recomendado</span>
+
+            <strong>App OUV Barueri</strong>
+
+            <p>
+
+                É o app oficial da Ouvidoria. Lá você cola a mensagem, anexa a foto,
+                marca o local no mapa e pode pedir sigilo. Você recebe um
+                <strong>número de protocolo</strong> por e-mail pra acompanhar o retorno.
+
+            </p>
+
+            <button id="avisoOuv" type="button" class="primary-button">
+
+                📲 Copiar mensagem e abrir o OUV
+
+            </button>
+
+        </div>
+
+        <button id="avisoCompartilhar" type="button" class="secondary-button hidden">
+
+            📤 Compartilhar mensagem + foto
+
+        </button>
+
+        <button id="avisoWhatsapp" type="button" class="secondary-button">
+
+            💬 Enviar pelo WhatsApp da Ouvidoria
+
+        </button>
+
+        <button id="avisoEmail" type="button" class="secondary-button">
+
+            ✉️ Enviar por e-mail
+
+        </button>
+
+        <button id="avisoCopiar" type="button" class="secondary-button">
+
+            📋 Só copiar a mensagem
+
+        </button>
+
+        <a href="tel:08007700123" class="secondary-button aviso-ligar">
+
+            📞 Ligar 0800 77 00 123
+
+        </a>
+
+    </section>
+
+    <!-- ==========================================
+         Canais oficiais
+    =========================================== -->
+
+    <section class="aviso-canais">
+
+        <h3>🏛️ Ouvidoria Geral de Barueri</h3>
+
+        <ul>
+
+            <li>
+
+                <strong>App OUV Barueri:</strong>
+                <a href="https://play.google.com/store/apps/details?id=br.gov.sp.barueri.AloBarueri&amp;hl=pt_BR" target="_blank" rel="noopener noreferrer">Google Play</a>
+                · também na App Store
+
+            </li>
+
+            <li><strong>WhatsApp:</strong> (11) 4198-3151</li>
+
+            <li>
+
+                <strong>Telefones:</strong>
+                <a href="tel:08007700123">0800 77 00 123</a> e
+                <a href="tel:+551141987522">(11) 4198-7522</a>
+
+            </li>
+
+            <li><strong>E-mail:</strong> <a href="mailto:ouvidoria@barueri.sp.gov.br">ouvidoria@barueri.sp.gov.br</a></li>
+
+            <li><strong>Presencial:</strong> Rua Benedita Guerra Zendron, 275, Vila São João. Seg a sex, das 8h às 17h</li>
+
+        </ul>
+
+        <a
+            href="https://portal.barueri.sp.gov.br/cidadao/ouvidoria/-ouv-barueri"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="aviso-link">
+
+            Saiba mais sobre o OUV no portal da Prefeitura ↗
+
+        </a>
+
+        <p class="aviso-dica">
+
+            No WhatsApp e no e-mail, a foto precisa ser anexada por você.
+
+        </p>
+
+    </section>
+
+</div>
+
+<div id="footer-container"></div>

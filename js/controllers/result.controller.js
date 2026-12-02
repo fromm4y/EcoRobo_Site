@@ -55,13 +55,23 @@ from
 
 import {
 
-    GAME_CATEGORIES
+    configurarBotoesExperiencia
 
 }
 
 from
 
-"../../utils/constants.js";
+"../experiencias.js";
+
+import {
+
+    iniciarQuiz
+
+}
+
+from
+
+"../quiz.js";
 
 import {
 
@@ -116,6 +126,21 @@ from
 ========================================================== */
 
 const TEMPO_MINIMO_SCAN_MS = 1000;
+
+/* ==========================================================
+   Salvamento do escaneamento em andamento
+
+   O quiz grava a nota nas MESMAS estatísticas que o
+   salvarResultado() atualiza (ler -> alterar -> gravar). Se
+   os dois rodassem ao mesmo tempo, um sobrescreveria o outro.
+   Por isso o quiz espera essa promise antes de salvar.
+========================================================== */
+
+let salvamentoEmAndamento = Promise.resolve();
+
+/* Fila: garante que duas rodadas de quiz seguidas também
+   salvem uma de cada vez */
+let filaQuiz = Promise.resolve();
 
 /* ==========================================================
    Inicialização
@@ -216,13 +241,30 @@ async function carregarResultado(){
 
         preencherTela(resultado);
 
-        configurarBotaoAcao(resultado.category);
+        configurarBotoesExperiencia(resultado.category);
+
+        iniciarQuiz(
+
+            document.getElementById("quizCard"),
+
+            resultado.category,
+
+            { aoTerminar: registrarQuiz }
+
+        );
 
         desabilitarNavegacaoPosResultado();
 
         try{
 
-            await salvarResultado(resultado, imagem);
+            const salvamento = salvarResultado(resultado, imagem);
+
+            // Versão que nunca rejeita, só pro quiz esperar —
+            // o erro real continua subindo pelo await abaixo
+            // (mesmo comportamento de antes)
+            salvamentoEmAndamento = salvamento.catch(() => {});
+
+            await salvamento;
 
         }
 
@@ -505,6 +547,71 @@ async function atualizarEstatisticas(uid, waste){
 }
 
 /* ==========================================================
+   Quiz -> estatísticas do perfil
+
+   Chamado por js/quiz.js ao fim de cada rodada. Soma a rodada
+   em quizRounds/quizAnswered/quizCorrect/quizPerfect, checa
+   conquistas (ex.: "Cabeça Verde") e atualiza o cache local.
+========================================================== */
+
+function registrarQuiz({ acertos, total }){
+
+    filaQuiz = filaQuiz
+
+        .then(() => salvamentoEmAndamento)
+
+        .then(() => salvarNotaQuiz(acertos, total))
+
+        .catch(error => console.error("Erro ao salvar quiz:", error));
+
+    return filaQuiz;
+
+}
+
+async function salvarNotaQuiz(acertos, total){
+
+    const uid = auth.currentUser?.uid;
+
+    if(!uid){
+
+        return;
+
+    }
+
+    const dadosUsuario = await FirestoreService.getUserData(uid);
+
+    const statistics =
+        dadosUsuario?.statistics || new StatisticsModel();
+
+    statistics.quizRounds += 1;
+
+    statistics.quizAnswered += total;
+
+    statistics.quizCorrect += acertos;
+
+    if(acertos === total){
+
+        statistics.quizPerfect += 1;
+
+    }
+
+    const novasConquistas = verificarConquistas(statistics);
+
+    const salvou = await FirestoreService.updateStatistics(uid, statistics);
+
+    if(!salvou){
+
+        return;
+
+    }
+
+    setAppState({ statistics });
+
+    notificarNovasConquistas(novasConquistas);
+
+}
+
+/* ==========================================================
    Notifica conquistas novas com um toast, logo após o
    escaneamento ser salvo.
 ========================================================== */
@@ -633,69 +740,5 @@ function configurarEventos(){
             }
 
         );
-
-}
-
-/* ==========================================================
-   Botão de Ação (Jogo x Realidade Aumentada)
-
-   Categorias em GAME_CATEGORIES (utils/constants.js) levam
-   pro Jogo. Qualquer outra categoria leva pra Realidade
-   Aumentada.
-========================================================== */
-
-function configurarBotaoAcao(category){
-
-    const botao =
-
-        document.getElementById("btnAction");
-
-    if(!botao){
-
-        return;
-
-    }
-
-    const ehJogo =
-
-        GAME_CATEGORIES.includes(category);
-
-    botao.textContent =
-
-        ehJogo
-
-        ? "🎮 Jogar Minigame"
-
-        : "🥽 Ver em Realidade Aumentada";
-
-    botao.addEventListener(
-
-        "click",
-
-        ()=>{
-
-            if(ehJogo){
-
-                // Mesmo padrão já usado pra "selectedImage":
-                // sessionStorage pra passar um dado de uso
-                // único pra próxima tela (aqui, lido e apagado
-                // por game.controller.js).
-                sessionStorage.setItem("gameCategory", category);
-
-            }
-
-            else{
-
-                // Mesmo padrão, mas lido por ar.controller.js —
-                // diz qual modelo 3D mostrar na experiência AR.
-                sessionStorage.setItem("arCategory", category);
-
-            }
-
-            navigate(ehJogo ? "game" : "ar");
-
-        }
-
-    );
 
 }

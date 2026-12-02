@@ -31,9 +31,10 @@ const MENSAGEM_ERRO_PADRAO =
 /* ==========================================================
    Categorias aceitas
 
-   Mesmas usadas em utils/constants.js (GAME_CATEGORIES) no
-   front-end, pra manter o botão Jogo x Realidade Aumentada
-   funcionando com dado real.
+   Precisam bater com as chaves usadas no front-end
+   (GAME_SCENE_BY_CATEGORY e CATEGORY_STATS_KEY em
+   utils/constants.js, quiz em js/data/quiz.js e modelos da
+   AR em ar/scripts/ar.js).
 ========================================================== */
 
 const CATEGORIAS_VALIDAS = [

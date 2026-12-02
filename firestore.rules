@@ -1,0 +1,97 @@
+rules_version = '2';
+
+// ==========================================================
+// EcoRobo — Firestore Security Rules
+// ----------------------------------------------------------
+// Regra geral: cada pessoa só lê e escreve os PRÓPRIOS dados.
+// Qualquer coleção que não esteja listada aqui fica bloqueada.
+//
+// Coleções usadas pelo app (services/firestore_service.js):
+//   users/{uid}   perfil + statistics + lastScans + settings
+//   wastes/{id}   resíduos escaneados (campo userId = dono)
+//   games/{id}    partidas jogadas    (campo userId = dono)
+//
+// Como publicar: Firebase Console > Firestore Database >
+// Regras > colar este arquivo > Publicar. (Ou, com o
+// Firebase CLI: firebase deploy --only firestore:rules)
+// ==========================================================
+
+service cloud.firestore {
+
+  match /databases/{database}/documents {
+
+    function logado() {
+      return request.auth != null;
+    }
+
+    function eDono(uid) {
+      return logado() && request.auth.uid == uid;
+    }
+
+    // Documento novo/alterado continua pertencendo a quem escreve
+    function novoDonoEhVoce() {
+      return request.resource.data.userId == request.auth.uid;
+    }
+
+    // Base64 da foto fica dentro do documento: limita o tamanho
+    // pra ninguém lotar o banco (o limite do Firestore é ~1 MiB).
+    // utils/image_compressor.js aceita até 700 KB de imagem, o
+    // que vira ~956 mil caracteres em base64 — por isso 1 milhão.
+    function tamanhoOk() {
+      return request.resource.data.get('imageUrl', '').size() <= 1000000;
+    }
+
+    // ------------------------------------------------------
+    // Perfil + estatísticas
+    // ------------------------------------------------------
+
+    match /users/{uid} {
+
+      allow read, delete: if eDono(uid);
+
+      // Se o documento tiver o campo uid, ele precisa ser o
+      // da própria pessoa (impede "assinar" como outra conta)
+      allow create, update: if eDono(uid)
+        && request.resource.data.get('uid', uid) == uid;
+    }
+
+    // ------------------------------------------------------
+    // Resíduos escaneados
+    // ------------------------------------------------------
+
+    match /wastes/{wasteId} {
+
+      // resource == null: ler um item que não existe (ex.: já
+      // apagado) devolve "não encontrado" em vez de erro
+      allow read: if logado()
+        && (resource == null || resource.data.userId == request.auth.uid);
+
+      allow create: if logado() && novoDonoEhVoce() && tamanhoOk();
+
+      allow update: if logado()
+        && resource.data.userId == request.auth.uid
+        && novoDonoEhVoce()
+        && tamanhoOk();
+
+      allow delete: if logado() && resource.data.userId == request.auth.uid;
+    }
+
+    // ------------------------------------------------------
+    // Partidas
+    // ------------------------------------------------------
+
+    match /games/{gameId} {
+
+      allow read: if logado()
+        && (resource == null || resource.data.userId == request.auth.uid);
+
+      allow create: if logado() && novoDonoEhVoce();
+
+      allow update: if logado()
+        && resource.data.userId == request.auth.uid
+        && novoDonoEhVoce();
+
+      allow delete: if logado() && resource.data.userId == request.auth.uid;
+    }
+  }
+}

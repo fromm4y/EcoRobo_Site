@@ -469,4 +469,16 @@ function configurarEventos(){
 
     );
 
+    document
+
+        .getElementById("btnOndeDescartar")
+
+        ?.addEventListener("click", () => navigate("descarte"));
+
+    document
+
+        .getElementById("btnAvisarLixo")
+
+        ?.addEventListener("click", () => navigate("aviso"));
+
 }
