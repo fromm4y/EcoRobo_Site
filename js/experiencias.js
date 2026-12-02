@@ -14,7 +14,8 @@
 
 import {
 
-    navigate
+    navigate,
+    getCurrentPage
 
 }
 
@@ -22,12 +23,37 @@ from
 
 "./router.js";
 
+/* ==========================================================
+   De onde a pessoa abriu o Jogo/AR
+
+   Quem veio do Detalhe do item (Catálogo) volta pra ele.
+   Quem veio do Resultado volta pra Home: voltar pro Resultado
+   tentaria analisar a foto de novo (ela já foi consumida) e
+   mostraria erro.
+========================================================== */
+
+const ORIGEM_KEY = "experienceOrigin";
+
+export function voltarDaExperiencia(){
+
+    const origem = sessionStorage.getItem(ORIGEM_KEY);
+
+    sessionStorage.removeItem(ORIGEM_KEY);
+
+    navigate(origem === "itemDetail" ? "itemDetail" : "home");
+
+}
+
 export function configurarBotoesExperiencia(category){
+
+    const origem = getCurrentPage();
 
     ligar("btnGame", () => {
 
         // Lido e apagado por game.controller.js
         sessionStorage.setItem("gameCategory", category);
+
+        sessionStorage.setItem(ORIGEM_KEY, origem);
 
         navigate("game");
 
@@ -37,6 +63,8 @@ export function configurarBotoesExperiencia(category){
 
         // Lido e apagado por ar.controller.js
         sessionStorage.setItem("arCategory", category);
+
+        sessionStorage.setItem(ORIGEM_KEY, origem);
 
         navigate("ar");
 

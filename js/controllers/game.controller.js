@@ -19,24 +19,13 @@
 
 import {
 
-    renderNavbar,
-    renderFooter
+    renderNavbar
 
 }
 
 from
 
 "../components.js";
-
-import {
-
-    navigate
-
-}
-
-from
-
-"../router.js";
 
 import {
 
@@ -79,6 +68,16 @@ import {
 from
 
 "../../utils/constants.js";
+
+import {
+
+    voltarDaExperiencia
+
+}
+
+from
+
+"../experiencias.js";
 
 /* ==========================================================
    Chave usada pra passar a categoria escaneada da tela de
@@ -125,18 +124,19 @@ document.addEventListener("pageChanged", (event) => {
 
 export async function initGameController(){
 
-    // Sair do minigame sempre volta pra Home, independente de
-    // onde o usuário entrou (Resultado ou Catálogo) — por isso
-    // um onBack fixo em vez do goBack() genérico da navbar.
+    // Voltar leva pro Detalhe do item (se veio do Catálogo) ou
+    // pra Home (se veio do Resultado) — ver experiencias.js.
     await renderNavbar({
 
         showBack: true,
 
-        onBack: () => navigate("home")
+        onBack: voltarDaExperiencia
 
     });
 
-    await renderFooter();
+    // Sem a barra de navegação de baixo nesta tela: ela é fixa
+    // e cobria o joystick do jogo (relatório de testes de
+    // 02/12/2026). Pra sair, a pessoa usa o "←" do topo.
 
     carregarJogo();
 

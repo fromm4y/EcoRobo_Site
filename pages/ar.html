@@ -38,9 +38,15 @@
 
         <div id="arLoadingOverlay" class="ar-loading-overlay">
 
-            <div class="spinner"></div>
+            <div id="arSpinner" class="spinner"></div>
 
-            <p>Abrindo câmera...</p>
+            <p id="arLoadingTexto">Abrindo câmera...</p>
+
+            <button id="arTentarDeNovo" type="button" class="primary-button ar-retry hidden">
+
+                🔄 Tentar de novo
+
+            </button>
 
         </div>
 
@@ -58,11 +64,8 @@
 
     </section>
 
-    <p id="arStatus" class="ar-status">
-
-        🔍 Procurando marcador...
-
-    </p>
+    <!-- Só aparece depois que a câmera abre (ver "cameraReady" em ar.controller.js) -->
+    <p id="arStatus" class="ar-status"></p>
 
 </div>
 

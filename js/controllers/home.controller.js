@@ -147,11 +147,26 @@ async function carregarNoticias(){
 
     }
 
-    container.innerHTML = `<div class="spinner"></div>`;
+    container.innerHTML =
+
+        `<div class="news-loading"><div class="spinner"></div><p>Buscando notícias...</p></div>`;
+
+    // A primeira chamada da função na Vercel pode demorar
+    // (servidor "frio" + RSS do G1). Passou do limite, mostra
+    // as notícias de reserva em vez de deixar a seção vazia.
+    const controle = new AbortController();
+
+    const limite = setTimeout(() => controle.abort(), TEMPO_LIMITE_NOTICIAS_MS);
 
     try{
 
-        const resposta = await fetch("/api/noticias", { cache: "no-store" });
+        const resposta = await fetch("/api/noticias", {
+
+            cache: "no-store",
+
+            signal: controle.signal
+
+        });
 
         if(!resposta.ok){
 
@@ -185,7 +200,15 @@ async function carregarNoticias(){
 
     }
 
+    finally{
+
+        clearTimeout(limite);
+
+    }
+
 }
+
+const TEMPO_LIMITE_NOTICIAS_MS = 8000;
 
 /* Sorteia NOTICIAS_NA_HOME notícias do leque devolvido pela
    API, pra Home mudar a cada recarregamento */

@@ -98,7 +98,22 @@ export async function iniciarAR() {
 
   };
 
-  await mindarThree.start();
+  try {
+
+    await mindarThree.start();
+
+  } catch (error) {
+
+    // Câmera negada, sem câmera ou em uso por outro app: avisa
+    // o app pai pra mostrar uma mensagem em vez de ficar
+    // "Abrindo câmera..." pra sempre (ver ar.controller.js)
+    console.error(error);
+
+    avisarApp({ ecoRoboStatus: "cameraError", erro: error?.name || "Erro" });
+
+    return;
+
+  }
 
   esconderCarregando();
 

@@ -226,6 +226,14 @@ function renderizarResumo(){
 
     total.textContent = itensCatalogo.length;
 
+    const rotulo = document.getElementById("catalogTotalLabel");
+
+    if(rotulo){
+
+        rotulo.textContent = itensCatalogo.length === 1 ? "item" : "itens";
+
+    }
+
 }
 
 /* ==========================================================

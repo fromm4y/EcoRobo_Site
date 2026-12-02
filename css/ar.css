@@ -193,3 +193,36 @@
     }
 
 }
+
+/* ==========================================================
+   Estado de erro da câmera (ver mostrarErroCamera em
+   ar.controller.js)
+========================================================== */
+
+.ar-loading-overlay p{
+
+    max-width:300px;
+
+    padding:0 16px;
+
+    text-align:center;
+
+    line-height:1.6;
+
+}
+
+.ar-loading-overlay .spinner.hidden,
+
+.ar-retry.hidden{
+
+    display:none;
+
+}
+
+.ar-retry{
+
+    width:auto;
+
+    padding:14px 22px;
+
+}
