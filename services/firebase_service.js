@@ -13,17 +13,17 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/11.9.1/firebase
 // Configuração do Firebase
 const firebaseConfig = {
 
-    apiKey: "AIzaSyAHjvVfne3zlTTfMHZy4woBb0DZzfjteBo",
+    apiKey: "AIzaSyD7ZDF9CYik6QyvOF5iU6AYuyDFDfisaX0",
 
-    authDomain: "ecorobo-b1602.firebaseapp.com",
+    authDomain: "ecorobo-7361a.firebaseapp.com",
 
-    projectId: "ecorobo-b1602",
+    projectId: "ecorobo-7361a",
 
-    storageBucket: "ecorobo-b1602.firebasestorage.app",
+    storageBucket: "ecorobo-7361a.firebasestorage.app",
 
-    messagingSenderId: "463409148953",
+    messagingSenderId: "296221499687",
 
-    appId: "1:463409148953:web:688af664cb02c5f379e688"
+    appId: "1:296221499687:web:15d0cf2dbfb3242ed10902"
 
 };
 
