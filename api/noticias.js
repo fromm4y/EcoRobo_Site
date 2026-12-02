@@ -57,7 +57,12 @@ const PALAVRAS_CHAVE = [
    cada visita quando a instância já está ativa).
 ========================================================== */
 
-const CACHE_MS = 45 * 60 * 1000;
+const CACHE_MS = 10 * 60 * 1000;
+
+// Quantas notícias devolver. O app sorteia 6 delas a cada
+// recarregamento (ver home.controller.js), então um leque
+// maior = mais variedade na Home.
+const MAX_NOTICIAS = 20;
 
 let cache = { dados: null, timestamp: 0 };
 
@@ -68,6 +73,10 @@ export default async function handler(req, res) {
         return res.status(405).json({ error: "Método não permitido." });
 
     }
+
+    // Nem o navegador nem a CDN da Vercel guardam essa
+    // resposta: cada recarregamento da Home pede de novo
+    res.setHeader("Cache-Control", "no-store");
 
     const agora = Date.now();
 
@@ -160,7 +169,7 @@ function extrairNoticias(xml) {
     const resultado =
         relevantes.length > 0 ? relevantes : noticias;
 
-    return resultado.slice(0, 6);
+    return resultado.slice(0, MAX_NOTICIAS);
 
 }
 

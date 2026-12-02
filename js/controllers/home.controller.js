@@ -151,7 +151,7 @@ async function carregarNoticias(){
 
     try{
 
-        const resposta = await fetch("/api/noticias");
+        const resposta = await fetch("/api/noticias", { cache: "no-store" });
 
         if(!resposta.ok){
 
@@ -163,11 +163,15 @@ async function carregarNoticias(){
 
         renderizarNoticias(
 
-            Array.isArray(noticias) && noticias.length > 0
+            sortearNoticias(
 
-            ? noticias
+                Array.isArray(noticias) && noticias.length > 0
 
-            : NEWS_MOCK
+                ? noticias
+
+                : NEWS_MOCK
+
+            )
 
         );
 
@@ -177,9 +181,29 @@ async function carregarNoticias(){
 
         console.error(error);
 
-        renderizarNoticias(NEWS_MOCK);
+        renderizarNoticias(sortearNoticias(NEWS_MOCK));
 
     }
+
+}
+
+/* Sorteia NOTICIAS_NA_HOME notícias do leque devolvido pela
+   API, pra Home mudar a cada recarregamento */
+const NOTICIAS_NA_HOME = 6;
+
+function sortearNoticias(lista){
+
+    const copia = [...lista];
+
+    for(let i = copia.length - 1; i > 0; i--){
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+
+    }
+
+    return copia.slice(0, NOTICIAS_NA_HOME);
 
 }
 
