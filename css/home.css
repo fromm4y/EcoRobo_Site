@@ -422,3 +422,82 @@
     }
 
 }
+/* ==========================================================
+   Cuide da sua cidade (Onde descartar + Avisar sobre lixo)
+========================================================== */
+
+.city-section{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+.city-actions{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:14px;
+
+}
+
+.city-card{
+
+    background:var(--surface-color);
+
+    border-radius:20px;
+
+    padding:18px 14px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:6px;
+
+    text-align:left;
+
+    color:var(--text-color);
+
+    transition:var(--transition);
+
+}
+
+.city-card:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.city-card-icon{
+
+    font-size:1.6rem;
+
+}
+
+.city-card strong{
+
+    font-size:var(--text-size);
+
+    color:var(--primary-color);
+
+}
+
+.city-card small{
+
+    font-size:12px;
+
+    line-height:1.4;
+
+    color:var(--text-light);
+
+}

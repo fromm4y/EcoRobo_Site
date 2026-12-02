@@ -1,0 +1,101 @@
+<!-- ==========================================================
+     EcoRobo
+     Onde Descartar (pontos de descarte de Barueri)
+========================================================== -->
+
+<div id="navbar-container"></div>
+
+<div class="descarte-page">
+
+    <!-- ==========================================
+         Cabeçalho
+    =========================================== -->
+
+    <section class="descarte-header">
+
+        <h1>📍 Onde descartar</h1>
+
+        <p>
+
+            Ecopontos, coletores de pilhas e pontos de eletrônicos em Barueri.
+
+        </p>
+
+    </section>
+
+    <!-- ==========================================
+         Coleta seletiva porta a porta
+    =========================================== -->
+
+    <section class="descarte-info-card">
+
+        <h3>🚛 Coleta seletiva no seu bairro</h3>
+
+        <p>
+
+            A Prefeitura recolhe <strong>embalagens, papel, papelão, isopor, plástico,
+            metal, vidro</strong> e <strong>óleo de cozinha usado</strong> (em garrafa PET
+            bem fechada) em todos os bairros, conforme o cronograma de cada um.
+            Pra esses itens, nem precisa sair de casa!
+
+        </p>
+
+        <a
+            href="https://portal.barueri.sp.gov.br/Noticia/02122025-entenda-como-funciona-a-coleta-seletiva-em-barueri"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="descarte-link">
+
+            Ver como funciona no site da Prefeitura ↗
+
+        </a>
+
+    </section>
+
+    <!-- ==========================================
+         Busca + filtros
+    =========================================== -->
+
+    <section class="descarte-busca">
+
+        <input
+            id="descarteBusca"
+            type="search"
+            class="descarte-input"
+            placeholder="Buscar por nome, bairro ou material..."
+            aria-label="Buscar ponto de descarte">
+
+        <div id="descarteFiltros" class="descarte-filtros" role="tablist">
+
+            <!-- preenchido via JS -->
+
+        </div>
+
+    </section>
+
+    <!-- ==========================================
+         Lista
+    =========================================== -->
+
+    <p id="descarteContagem" class="descarte-contagem"></p>
+
+    <div id="descarteLista" class="descarte-lista">
+
+        <!-- preenchido via JS a partir de js/data/pontos_descarte.js -->
+
+    </div>
+
+    <!-- ==========================================
+         Aviso
+    =========================================== -->
+
+    <p class="descarte-aviso">
+
+        ⚠️ Horários e regras podem mudar. <strong>Ligue antes de ir.</strong>
+        Dados levantados em fontes oficiais em <span id="descarteData"></span>.
+
+    </p>
+
+</div>
+
+<div id="footer-container"></div>

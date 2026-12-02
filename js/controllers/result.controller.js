@@ -55,13 +55,23 @@ from
 
 import {
 
-    GAME_CATEGORIES
+    configurarBotoesExperiencia
 
 }
 
 from
 
-"../../utils/constants.js";
+"../experiencias.js";
+
+import {
+
+    iniciarQuiz
+
+}
+
+from
+
+"../quiz.js";
 
 import {
 
@@ -216,7 +226,15 @@ async function carregarResultado(){
 
         preencherTela(resultado);
 
-        configurarBotaoAcao(resultado.category);
+        configurarBotoesExperiencia(resultado.category);
+
+        iniciarQuiz(
+
+            document.getElementById("quizCard"),
+
+            resultado.category
+
+        );
 
         desabilitarNavegacaoPosResultado();
 
@@ -633,69 +651,5 @@ function configurarEventos(){
             }
 
         );
-
-}
-
-/* ==========================================================
-   Botão de Ação (Jogo x Realidade Aumentada)
-
-   Categorias em GAME_CATEGORIES (utils/constants.js) levam
-   pro Jogo. Qualquer outra categoria leva pra Realidade
-   Aumentada.
-========================================================== */
-
-function configurarBotaoAcao(category){
-
-    const botao =
-
-        document.getElementById("btnAction");
-
-    if(!botao){
-
-        return;
-
-    }
-
-    const ehJogo =
-
-        GAME_CATEGORIES.includes(category);
-
-    botao.textContent =
-
-        ehJogo
-
-        ? "🎮 Jogar Minigame"
-
-        : "🥽 Ver em Realidade Aumentada";
-
-    botao.addEventListener(
-
-        "click",
-
-        ()=>{
-
-            if(ehJogo){
-
-                // Mesmo padrão já usado pra "selectedImage":
-                // sessionStorage pra passar um dado de uso
-                // único pra próxima tela (aqui, lido e apagado
-                // por game.controller.js).
-                sessionStorage.setItem("gameCategory", category);
-
-            }
-
-            else{
-
-                // Mesmo padrão, mas lido por ar.controller.js —
-                // diz qual modelo 3D mostrar na experiência AR.
-                sessionStorage.setItem("arCategory", category);
-
-            }
-
-            navigate(ehJogo ? "game" : "ar");
-
-        }
-
-    );
 
 }

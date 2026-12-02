@@ -22,6 +22,8 @@ import { initProfileController } from "./controllers/profile.controller.js";
 import { initGameController } from "./controllers/game.controller.js";
 import { initItemDetailController } from "./controllers/item-detail.controller.js";
 import { initArController } from "./controllers/ar.controller.js";
+import { initDescarteController } from "./controllers/descarte.controller.js";
+import { initAvisoController } from "./controllers/aviso.controller.js";
 
 const pageControllers = {
     login: initLoginController,
@@ -34,6 +36,8 @@ const pageControllers = {
     game: initGameController,
     itemDetail: initItemDetailController,
     ar: initArController,
+    descarte: initDescarteController,
+    aviso: initAvisoController,
 };
 
 document.addEventListener("pageChanged", (event) => {

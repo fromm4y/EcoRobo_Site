@@ -179,24 +179,15 @@ export const GAME = {
 };
 
 /* ==========================================================
-   Regra: Jogo x Realidade Aumentada
+   Regra: Jogo + Realidade Aumentada
 
-   Categorias de resíduo listadas aqui levam o usuário pra
-   tela de Jogo (minigame) na tela de Resultado.
+   Desde 02/12/2026 TODA categoria tem jogo E AR (dois botões
+   na tela de Resultado/Detalhe — ver js/experiencias.js). Por
+   isso não existe mais a lista GAME_CATEGORIES.
 
-   Qualquer categoria fora desta lista (ex: Orgânico, Papel)
-   leva o usuário pra tela de Realidade Aumentada.
+   Enquanto uma categoria não tiver cena própria no mapa
+   abaixo, o jogo abre no menu pra pessoa escolher.
 ========================================================== */
-
-export const GAME_CATEGORIES = [
-
-    "Plástico",
-
-    "Metal",
-
-    "Vidro"
-
-];
 
 /* ==========================================================
    Categoria -> nome exato da cena do minijogo (GDevelop,

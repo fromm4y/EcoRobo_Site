@@ -1,0 +1,350 @@
+/* ==========================================================
+   EcoRobo
+   Onde Descartar
+========================================================== */
+
+.descarte-page{
+
+    width:100%;
+
+    min-height:100vh;
+
+    padding:24px;
+
+    padding-bottom:120px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+    background:var(--background-color);
+
+}
+
+.descarte-header h1{
+
+    font-size:1.6rem;
+
+    color:var(--primary-color);
+
+    margin-bottom:6px;
+
+}
+
+.descarte-header p{
+
+    color:var(--text-light);
+
+    line-height:1.6;
+
+}
+
+/* ==========================================================
+   Card informativo (coleta seletiva)
+========================================================== */
+
+.descarte-info-card{
+
+    background:linear-gradient(135deg, var(--primary-color), var(--primary-light));
+
+    color:white;
+
+    padding:22px;
+
+    border-radius:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+
+}
+
+.descarte-info-card p{
+
+    line-height:1.7;
+
+}
+
+.descarte-info-card .descarte-link{
+
+    color:white;
+
+}
+
+/* ==========================================================
+   Busca + filtros
+========================================================== */
+
+.descarte-busca{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.descarte-input{
+
+    width:100%;
+
+    padding:14px 18px;
+
+    border-radius:var(--radius-medium);
+
+    border:2px solid var(--border);
+
+    background:var(--surface-color);
+
+    color:var(--text-color);
+
+    font-size:var(--text-size);
+
+}
+
+.descarte-input:focus{
+
+    border-color:var(--primary-light);
+
+}
+
+.descarte-filtros{
+
+    display:flex;
+
+    gap:10px;
+
+    overflow-x:auto;
+
+    padding-bottom:4px;
+
+}
+
+.descarte-filtros::-webkit-scrollbar{
+
+    display:none;
+
+}
+
+.descarte-chip{
+
+    flex-shrink:0;
+
+    padding:10px 16px;
+
+    border-radius:50px;
+
+    border:2px solid var(--border);
+
+    background:var(--surface-color);
+
+    color:var(--text-light);
+
+    font-size:var(--small);
+
+    font-weight:600;
+
+    transition:var(--transition);
+
+}
+
+.descarte-chip.active{
+
+    background:var(--primary-color);
+
+    border-color:var(--primary-color);
+
+    color:white;
+
+}
+
+.descarte-contagem{
+
+    font-size:var(--small);
+
+    color:var(--text-light);
+
+    font-weight:600;
+
+}
+
+/* ==========================================================
+   Lista / cards
+========================================================== */
+
+.descarte-lista{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.descarte-card{
+
+    background:var(--surface-color);
+
+    padding:20px;
+
+    border-radius:20px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.05);
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.descarte-card h3{
+
+    color:var(--text-color);
+
+    font-size:1.05rem;
+
+}
+
+.descarte-badge{
+
+    align-self:flex-start;
+
+    padding:4px 12px;
+
+    border-radius:50px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    background:var(--secondary-color);
+
+    color:var(--primary-color);
+
+}
+
+.descarte-endereco,
+
+.descarte-linha,
+
+.descarte-detalhes p{
+
+    font-size:var(--small);
+
+    line-height:1.6;
+
+    color:var(--text-color);
+
+}
+
+.descarte-linha strong{
+
+    color:var(--primary-color);
+
+}
+
+.descarte-detalhes summary{
+
+    cursor:pointer;
+
+    font-size:var(--small);
+
+    font-weight:600;
+
+    color:var(--primary-light);
+
+}
+
+.descarte-detalhes p{
+
+    margin-top:6px;
+
+    color:var(--text-light);
+
+}
+
+.descarte-acoes{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:8px;
+
+    margin-top:4px;
+
+}
+
+.descarte-botao{
+
+    padding:10px 14px;
+
+    border-radius:var(--radius-small);
+
+    border:2px solid var(--primary-color);
+
+    color:var(--primary-color);
+
+    font-size:var(--small);
+
+    font-weight:600;
+
+}
+
+.descarte-botao.primario{
+
+    background:var(--primary-color);
+
+    color:white;
+
+}
+
+.descarte-link{
+
+    font-size:var(--small);
+
+    font-weight:600;
+
+    text-decoration:underline;
+
+    color:var(--primary-light);
+
+}
+
+.descarte-link.pequeno{
+
+    font-size:12px;
+
+    color:var(--text-light);
+
+}
+
+.descarte-vazio,
+
+.descarte-aviso{
+
+    text-align:center;
+
+    font-size:var(--small);
+
+    line-height:1.6;
+
+    color:var(--text-light);
+
+}
+
+.descarte-vazio{
+
+    padding:30px 10px;
+
+}
