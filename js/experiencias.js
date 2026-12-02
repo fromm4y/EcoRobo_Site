@@ -23,6 +23,16 @@ from
 
 "./router.js";
 
+import {
+
+    popPage
+
+}
+
+from
+
+"./navigation.js";
+
 /* ==========================================================
    De onde a pessoa abriu o Jogo/AR
 
@@ -40,7 +50,20 @@ export function voltarDaExperiencia(){
 
     sessionStorage.removeItem(ORIGEM_KEY);
 
-    navigate(origem === "itemDetail" ? "itemDetail" : "home");
+    // Funciona como um "voltar" de verdade: tira da pilha a
+    // página de onde a pessoa veio (empilhada ao abrir o
+    // Jogo/AR) e navega com isBack, pra NÃO empilhar o Jogo/AR.
+    // Sem isso, o "←" do Detalhe levava de volta pro Jogo
+    // (bug da 2ª rodada de testes, 02/12/2026).
+    popPage();
+
+    navigate(
+
+        origem === "itemDetail" ? "itemDetail" : "home",
+
+        { isBack: true }
+
+    );
 
 }
 

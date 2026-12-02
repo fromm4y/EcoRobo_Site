@@ -272,13 +272,19 @@ function atualizarSubtitulo(categoria, cena){
 
     }
 
+    // As fases ficam DENTRO do jogo (iframe), não num menu do
+    // app — por isso "na tela do jogo".
     subtitulo.textContent =
 
         cena
 
         ? `Minijogo: ${categoria}`
 
-        : "Escolha um minijogo no menu abaixo.";
+        : categoria
+
+        ? `Ainda não tem fase de ${categoria}. Escolha outra fase na tela do jogo 👇`
+
+        : "Escolha uma fase na tela do jogo 👇";
 
 }
 
