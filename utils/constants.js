@@ -88,59 +88,10 @@ export const ROUTES = {
 
 /* ==========================================================
    Categorias de resíduos
+
+   Ficam em utils/categories.js (fonte única: chave canônica,
+   rótulo, contador, CO₂ e lixeira).
 ========================================================== */
-
-export const WASTE_CATEGORIES = [
-
-    "Plastic",
-
-    "Paper",
-
-    "Metal",
-
-    "Glass",
-
-    "Organic",
-
-    "Electronic",
-
-    "Battery",
-
-    "Fabric",
-
-    "Wood",
-
-    "Other"
-
-];
-
-/* ==========================================================
-   Cores oficiais de reciclagem
-========================================================== */
-
-export const CATEGORY_COLORS = {
-
-    Plastic: "#F7B500",
-
-    Paper: "#4A90E2",
-
-    Glass: "#2ECC71",
-
-    Metal: "#95A5A6",
-
-    Organic: "#8E5A2B",
-
-    Electronic: "#8E44AD",
-
-    Battery: "#E74C3C",
-
-    Fabric: "#FF8C42",
-
-    Wood: "#A67C52",
-
-    Other: "#7F8C8D"
-
-};
 
 /* ==========================================================
    Catálogo
@@ -205,57 +156,15 @@ export const GAME = {
 
 export const GAME_SCENE_BY_CATEGORY = {
 
-    "Vidro": "Fundo do Mar",
+    // Chaves canônicas (ver utils/categories.js)
 
-    "Metal": "Ferro velho",
+    glass: "Fundo do Mar",
+
+    metal: "Ferro velho",
 
     // Cena nova (Rodada 23) — tema praia/oceano (Red ship, White
     // ship, Milk Plastic, Bottle 3 etc.), confirmada em game/data.js.
-    "Plástico": "Praia"
-
-};
-
-/* ==========================================================
-   Categoria (retornada pelo Gemini, em português) -> campo
-   correspondente em StatisticsModel
-
-   Usada por result.controller.js pra incrementar o contador
-   certo em statistics.{campo} a cada novo resíduo salvo.
-========================================================== */
-
-export const CATEGORY_STATS_KEY = {
-
-    "Papel": "paper",
-
-    "Plástico": "plastic",
-
-    "Vidro": "glass",
-
-    "Metal": "metal",
-
-    "Orgânico": "organic"
-
-};
-
-/* ==========================================================
-   CO₂ economizado por item reciclado, em kg (estimativa
-   educativa, não é um valor cientificamente rigoroso)
-
-   Usada por result.controller.js pra somar em
-   statistics.co2Saved a cada novo resíduo salvo.
-========================================================== */
-
-export const CO2_SAVINGS_PER_CATEGORY = {
-
-    "Papel": 0.9,
-
-    "Plástico": 1.5,
-
-    "Vidro": 0.3,
-
-    "Metal": 2,
-
-    "Orgânico": 0.1
+    plastic: "Praia"
 
 };
 

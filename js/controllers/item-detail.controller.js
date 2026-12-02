@@ -56,6 +56,16 @@ from
 
 "../experiencias.js";
 
+import {
+
+    rotuloCategoria
+
+}
+
+from
+
+"../../utils/categories.js";
+
 /* ==========================================================
    Chave usada pelo Catálogo pra passar qual item abrir (mesmo
    padrão de sessionStorage já usado pra "selectedImage" e
@@ -194,7 +204,7 @@ function preencherTela(item){
 
     document.getElementById("scientificName").textContent = item.scientificName;
 
-    document.getElementById("wasteCategory").textContent = item.category;
+    document.getElementById("wasteCategory").textContent = rotuloCategoria(item.category);
 
     document.getElementById("recyclable").textContent =
 

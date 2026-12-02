@@ -43,6 +43,11 @@ export default class WasteModel {
     // other
     this.category = data.category || "";
 
+    // Chave canônica (plastic, metal...) — ver utils/categories.js.
+    // Itens antigos não têm esse campo; quem lê usa
+    // normalizarCategoria(category) e funciona igual.
+    this.categoryKey = data.categoryKey || "";
+
     // Material
     this.material = data.material || "";
 
@@ -129,6 +134,7 @@ export default class WasteModel {
 
       name: this.name,
       category: this.category,
+      categoryKey: this.categoryKey,
       material: this.material,
       scientificName: this.scientificName,
 
@@ -208,6 +214,7 @@ export default class WasteModel {
 
       name: this.name,
       category: this.category,
+      categoryKey: this.categoryKey,
       material: this.material,
       scientificName: this.scientificName,
 

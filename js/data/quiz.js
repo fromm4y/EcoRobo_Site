@@ -2,8 +2,8 @@
    EcoRobo
    Quiz pós-escaneamento
    ----------------------------------------------------------
-   5 perguntas por categoria (as mesmas 5 categorias que o
-   api/analisar-residuo.js devolve). A tela de Resultado
+   5 perguntas por categoria, indexadas pela chave canônica
+   (plastic, metal... — ver utils/categories.js). A tela de Resultado
    sorteia QUIZ_PERGUNTAS_POR_RODADA delas e embaralha as
    alternativas.
 
@@ -18,7 +18,8 @@ export const QUIZ_PERGUNTAS_POR_RODADA = 3;
 
 export const QUIZ_POR_CATEGORIA = {
 
-    "Plástico": [
+    // Plástico
+    plastic: [
         {
             pergunta: "Qual é uma das principais vantagens de reciclar o plástico?",
             opcoes: [
@@ -76,7 +77,8 @@ export const QUIZ_POR_CATEGORIA = {
         }
     ],
 
-    "Metal": [
+    // Metal
+    metal: [
         {
             pergunta: "Qual destes materiais pode ser reciclado como metal?",
             opcoes: [
@@ -134,7 +136,8 @@ export const QUIZ_POR_CATEGORIA = {
         }
     ],
 
-    "Vidro": [
+    // Vidro
+    glass: [
         {
             pergunta: "Qual destes objetos é feito de vidro?",
             opcoes: [
@@ -192,7 +195,8 @@ export const QUIZ_POR_CATEGORIA = {
         }
     ],
 
-    "Papel": [
+    // Papel
+    paper: [
         {
             pergunta: "Qual destes materiais pode ser reciclado como papel?",
             opcoes: [
@@ -250,7 +254,8 @@ export const QUIZ_POR_CATEGORIA = {
         }
     ],
 
-    "Orgânico": [
+    // Orgânico
+    organic: [
         {
             pergunta: "Qual destes resíduos é considerado orgânico?",
             opcoes: [

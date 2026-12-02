@@ -13,6 +13,27 @@
    • Empty States
 ========================================================== */
 
+import {
+
+    escaparHtml
+
+}
+
+from
+
+"../utils/html.js";
+
+import {
+
+    normalizarCategoria,
+    rotuloCategoria
+
+}
+
+from
+
+"../utils/categories.js";
+
 import { navigate, getCurrentPage, goBack } from "./router.js";
 
 import { logout, getCurrentUser } from "./auth.js";
@@ -772,13 +793,13 @@ export function createWasteCard(waste) {
 
         <div class="waste-card">
 
-            <img src="${waste.image}" alt="${waste.name}">
+            <img src="${escaparHtml(waste.image)}" alt="${escaparHtml(waste.name)}">
 
             <div class="waste-info">
 
-                <h3>${waste.name}</h3>
+                <h3>${escaparHtml(waste.name)}</h3>
 
-                <span>${waste.category}</span>
+                <span>${escaparHtml(rotuloCategoria(waste.category))}</span>
 
             </div>
 
@@ -837,13 +858,13 @@ export function createCatalogCard(item) {
 
         <div
             class="catalog-card"
-            data-category="${item.category}"
-            data-open-id="${item.id}"
+            data-category="${escaparHtml(normalizarCategoria(item.category) || item.category)}"
+            data-open-id="${escaparHtml(item.id)}"
             style="animation-delay:${item.delay || 0}ms">
 
             <button
                 class="catalog-card-delete"
-                data-delete-id="${item.id}"
+                data-delete-id="${escaparHtml(item.id)}"
                 type="button"
                 title="Excluir este item"
                 aria-label="Excluir este item">
@@ -854,12 +875,12 @@ export function createCatalogCard(item) {
 
             <img
                 class="catalog-card-image"
-                src="${item.imageUrl || CATALOG_CARD_PLACEHOLDER}"
-                alt="${item.name}">
+                src="${escaparHtml(item.imageUrl || CATALOG_CARD_PLACEHOLDER)}"
+                alt="${escaparHtml(item.name)}">
 
-            <h3>${item.name}</h3>
+            <h3>${escaparHtml(item.name)}</h3>
 
-            <span class="catalog-card-category">${item.category}</span>
+            <span class="catalog-card-category">${escaparHtml(rotuloCategoria(item.category))}</span>
 
             <small>${item.scannedAtLabel}</small>
 

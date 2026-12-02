@@ -79,6 +79,17 @@ from
 
 "../experiencias.js";
 
+import {
+
+    normalizarCategoria,
+    rotuloCategoria
+
+}
+
+from
+
+"../../utils/categories.js";
+
 /* ==========================================================
    Chave usada pra passar a categoria escaneada da tela de
    Resultado pra essa tela (mesmo padrão de sessionStorage já
@@ -159,7 +170,7 @@ function carregarJogo(){
 
     sessionStorage.removeItem(CATEGORIA_KEY);
 
-    const cena = GAME_SCENE_BY_CATEGORY[categoria];
+    const cena = GAME_SCENE_BY_CATEGORY[normalizarCategoria(categoria)];
 
     atualizarSubtitulo(categoria, cena);
 
@@ -278,11 +289,11 @@ function atualizarSubtitulo(categoria, cena){
 
         cena
 
-        ? `Minijogo: ${categoria}`
+        ? `Minijogo: ${rotuloCategoria(categoria)}`
 
         : categoria
 
-        ? `Ainda não tem fase de ${categoria}. Escolha outra fase na tela do jogo 👇`
+        ? `Ainda não tem fase de ${rotuloCategoria(categoria)}. Escolha outra fase na tela do jogo 👇`
 
         : "Escolha uma fase na tela do jogo 👇";
 

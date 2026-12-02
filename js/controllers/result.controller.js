@@ -118,6 +118,17 @@ from
 
 "../../services/gemini_service.js";
 
+import {
+
+    normalizarCategoria,
+    rotuloCategoria
+
+}
+
+from
+
+"../../utils/categories.js";
+
 /* ==========================================================
    Tempo mínimo do overlay de escaneamento
 
@@ -232,6 +243,12 @@ async function carregarResultado(){
     try{
 
         const resultado = await analisarResiduo(imagem);
+
+        // Padroniza a categoria ("plastico", "Plastic"... ->
+        // "Plástico") antes de qualquer uso na tela/estatística
+        resultado.categoryKey = normalizarCategoria(resultado.category) || "";
+
+        resultado.category = rotuloCategoria(resultado.category);
 
         await aguardarTempoMinimo(inicio);
 
@@ -462,6 +479,8 @@ async function salvarResultado(data, imagem){
         scientificName:data.scientificName,
 
         category:data.category,
+
+        categoryKey:data.categoryKey,
 
         recyclable:data.recyclable,
 

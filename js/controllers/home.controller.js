@@ -7,6 +7,26 @@
 
 import {
 
+    escaparHtml
+
+}
+
+from
+
+"../../utils/html.js";
+
+import {
+
+    rotuloCategoria
+
+}
+
+from
+
+"../../utils/categories.js";
+
+import {
+
     getCurrentUser
 
 }
@@ -467,19 +487,19 @@ async function carregarUltimosScans(uid){
 
             <img
 
-                src="${item.imageUrl}"
+                src="${escaparHtml(item.imageUrl)}"
 
-                alt="${item.name}">
+                alt="${escaparHtml(item.name)}">
 
             <h4>
 
-                ${item.name}
+                ${escaparHtml(item.name)}
 
             </h4>
 
             <small>
 
-                ${item.category}
+                ${escaparHtml(rotuloCategoria(item.category))}
 
             </small>
 

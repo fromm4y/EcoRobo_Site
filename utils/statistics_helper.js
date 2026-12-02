@@ -12,11 +12,16 @@
 
 import {
 
-    CATEGORY_STATS_KEY,
-    CO2_SAVINGS_PER_CATEGORY,
     ACHIEVEMENTS
 
 } from "./constants.js";
+
+import {
+
+    CATEGORIAS,
+    dadosCategoria
+
+} from "./categories.js";
 
 /* ==========================================================
    Aplica (direcao = 1) ou reverte (direcao = -1) os números
@@ -47,7 +52,11 @@ export function aplicarResiduoNaEstatistica(statistics, waste, direcao = 1){
 
     }
 
-    const categoryKey = CATEGORY_STATS_KEY[waste.category];
+    // dadosCategoria aceita qualquer grafia ("Plástico",
+    // "plastico", "Plastic"...) — vale pros escaneamentos antigos
+    const categoria = dadosCategoria(waste.category);
+
+    const categoryKey = categoria?.statsKey;
 
     if(categoryKey){
 
@@ -59,7 +68,7 @@ export function aplicarResiduoNaEstatistica(statistics, waste, direcao = 1){
     if(waste.recyclable){
 
         const co2DoItem =
-            CO2_SAVINGS_PER_CATEGORY[waste.category] || 0;
+            categoria?.co2 || 0;
 
         statistics.co2Saved = Math.max(
 
@@ -90,16 +99,16 @@ function calcularFavorito(statistics){
     let favorito = "";
     let maior = 0;
 
-    Object.entries(CATEGORY_STATS_KEY).forEach(
+    Object.values(CATEGORIAS).forEach(
 
-        ([nomeCategoria, campo]) => {
+        ({ rotulo, statsKey }) => {
 
-            const total = statistics[campo];
+            const total = statistics[statsKey];
 
             if(total > maior){
 
                 maior = total;
-                favorito = nomeCategoria;
+                favorito = rotulo;
 
             }
 
@@ -206,7 +215,7 @@ export function atualizarHistoricoDiario(statistics, waste){
     if(waste.recyclable){
 
         const co2DoItem =
-            CO2_SAVINGS_PER_CATEGORY[waste.category] || 0;
+            dadosCategoria(waste.category)?.co2 || 0;
 
         entradaHoje.co2 =
             Math.round((entradaHoje.co2 + co2DoItem) * 10) / 10;
