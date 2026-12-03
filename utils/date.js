@@ -13,17 +13,51 @@ export function now() {
 }
 
 /**
- * Converte Timestamp do Firestore para Date.
+ * Converte qualquer formato de data que circula no app pra Date.
+ *
+ * Aceita:
+ * - Timestamp do Firestore (tem .toDate())
+ * - Timestamp que passou por JSON (cache do app_state na
+ *   sessionStorage): vira { seconds, nanoseconds } ou
+ *   { _seconds, _nanoseconds } e perde o .toDate() — era isso
+ *   que mostrava "Invalid Date" no Catálogo
+ * - Date, string ISO ou número (ms)
+ *
+ * Devolve null se não der pra entender (nunca um Date inválido).
  */
 export function firestoreToDate(timestamp) {
 
     if (!timestamp) return null;
 
-    if (timestamp.toDate) {
-        return timestamp.toDate();
+    let data;
+
+    if (typeof timestamp.toDate === "function") {
+
+        data = timestamp.toDate();
+
     }
 
-    return new Date(timestamp);
+    else if (typeof timestamp === "object" && !(timestamp instanceof Date)) {
+
+        const segundos = timestamp.seconds ?? timestamp._seconds;
+
+        const nanos = timestamp.nanoseconds ?? timestamp._nanoseconds ?? 0;
+
+        data = typeof segundos === "number"
+
+            ? new Date(segundos * 1000 + Math.floor(nanos / 1e6))
+
+            : null;
+
+    }
+
+    else {
+
+        data = new Date(timestamp);
+
+    }
+
+    return data && !isNaN(data.getTime()) ? data : null;
 
 }
 
