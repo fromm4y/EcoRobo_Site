@@ -129,6 +129,8 @@
 
     font-size:48px;
 
+    color:var(--primary);
+
 }
 
 .preview-empty p{
