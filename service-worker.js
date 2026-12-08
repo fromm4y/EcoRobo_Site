@@ -17,7 +17,7 @@
    suba o número do CACHE_NAME.
 ========================================================== */
 
-const CACHE_NAME = "ecorobo-v3";
+const CACHE_NAME = "ecorobo-v4";
 
 const APP_FILES = [
 
@@ -26,6 +26,13 @@ const APP_FILES = [
     "./manifest.json",
     "./assets/icons/icon-192.png",
     "./assets/icons/logo.svg",
+    "./assets/icons/ui/home.png",
+    "./assets/icons/ui/camera.png",
+    "./assets/icons/ui/book-open-cover.png",
+    "./assets/icons/ui/box-open.png",
+    "./assets/icons/ui/user-robot.png",
+    "./assets/icons/ui/door-open.png",
+    "./assets/icons/ui/mode-landscape.png",
 
     // Páginas (carregadas pelo router)
     "./pages/ar.html",

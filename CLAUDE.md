@@ -39,6 +39,7 @@ Leia o `README.md` primeiro (propósito, stack, estrutura). Aqui ficam as **regr
 - Fim de linha do repo é **LF**.
 - Live Server não roda `api/` → use `npx vercel dev`.
 - Service worker é network-first; arquivo novo precisa entrar em `APP_FILES` e o `CACHE_NAME` sobe de versão.
+- Ícones da interface: `assets/icons/ui/*.png` usados como máscara CSS (`<span class="ui-icon ui-icon-home">`), cor = `currentColor`. Ícone novo: PNG preto com fundo transparente + classe `.ui-icon-x` em `css/components.css` + `APP_FILES`. A barra de baixo de verdade é `components/footer.html`.
 - Fotos são base64 no documento (sem Firebase Storage); o compressor mantém abaixo de ~700 KB.
 
 ## Estado atual (dez/2026)

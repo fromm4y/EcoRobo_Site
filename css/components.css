@@ -1057,3 +1057,125 @@ img.skeleton{
     width:auto;
 
 }
+
+/* ==========================================================
+   Ícones da interface (assets/icons/ui)
+   ----------------------------------------------------------
+   Os PNGs são usados como MÁSCARA: o desenho vem do arquivo
+   e a cor vem de currentColor. Assim o mesmo ícone fica
+   cinza/verde na barra de baixo, branco no botão da câmera
+   e se ajusta sozinho ao tema claro/escuro.
+   Tamanho = font-size do elemento (1em).
+
+   Uso: <span class="ui-icon ui-icon-home" aria-hidden="true"></span>
+========================================================== */
+
+.ui-icon{
+
+    display:inline-block;
+
+    width:1em;
+
+    height:1em;
+
+    flex-shrink:0;
+
+    vertical-align:-0.15em;
+
+    background-color:currentColor;
+
+    -webkit-mask-repeat:no-repeat;
+
+    mask-repeat:no-repeat;
+
+    -webkit-mask-position:center;
+
+    mask-position:center;
+
+    -webkit-mask-size:contain;
+
+    mask-size:contain;
+
+}
+
+.bottom-nav-item .ui-icon{
+
+    width:26px;
+
+    height:26px;
+
+}
+
+.scanner-button .ui-icon{
+
+    width:32px;
+
+    height:32px;
+
+}
+
+.user-menu-item .ui-icon{
+
+    width:18px;
+
+    height:18px;
+
+    margin-right:6px;
+
+}
+
+.ui-icon-home{
+
+    -webkit-mask-image:url("../assets/icons/ui/home.png");
+
+    mask-image:url("../assets/icons/ui/home.png");
+
+}
+
+.ui-icon-camera{
+
+    -webkit-mask-image:url("../assets/icons/ui/camera.png");
+
+    mask-image:url("../assets/icons/ui/camera.png");
+
+}
+
+.ui-icon-book-open-cover{
+
+    -webkit-mask-image:url("../assets/icons/ui/book-open-cover.png");
+
+    mask-image:url("../assets/icons/ui/book-open-cover.png");
+
+}
+
+.ui-icon-box-open{
+
+    -webkit-mask-image:url("../assets/icons/ui/box-open.png");
+
+    mask-image:url("../assets/icons/ui/box-open.png");
+
+}
+
+.ui-icon-user-robot{
+
+    -webkit-mask-image:url("../assets/icons/ui/user-robot.png");
+
+    mask-image:url("../assets/icons/ui/user-robot.png");
+
+}
+
+.ui-icon-door-open{
+
+    -webkit-mask-image:url("../assets/icons/ui/door-open.png");
+
+    mask-image:url("../assets/icons/ui/door-open.png");
+
+}
+
+.ui-icon-mode-landscape{
+
+    -webkit-mask-image:url("../assets/icons/ui/mode-landscape.png");
+
+    mask-image:url("../assets/icons/ui/mode-landscape.png");
+
+}
