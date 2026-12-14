@@ -360,52 +360,64 @@
 
 }
 
-/* ---------------- Acento por categoria ----------------
-   data-category = chave canônica (utils/categories.js) */
+/* ---------------- Cor da coleta seletiva ----------------
+   data-category = chave canônica (utils/categories.js).
+   Cores oficiais das lixeiras (Resolução CONAMA 275/2001):
+   plástico vermelho, papel azul, metal amarelo, vidro verde,
+   orgânico marrom. Mesma informação de "lixeira" em
+   utils/categories.js. */
+
+.catalog-card[data-category]{
+
+    border:2px solid var(--cor-coleta, var(--border));
+
+    border-left:8px solid var(--cor-coleta, var(--border));
+
+}
 
 .catalog-card[data-category="plastic"]{
 
-    border-left-color:#4C956C;
+    --cor-coleta:#E53935;
 
-    background:#F3FAF5;
-
-}
-
-.catalog-card[data-category="metal"]{
-
-    border-left-color:#78909C;
-
-    background:#F4F6F7;
-
-}
-
-.catalog-card[data-category="glass"]{
-
-    border-left-color:#4FC3F7;
-
-    background:#F0F9FD;
+    background:#FDF3F3;
 
 }
 
 .catalog-card[data-category="paper"]{
 
-    border-left-color:#A67C52;
+    --cor-coleta:#1E88E5;
 
-    background:#FAF6F2;
+    background:#F2F7FD;
+
+}
+
+.catalog-card[data-category="metal"]{
+
+    --cor-coleta:#F9C80E;
+
+    background:#FFFBEB;
+
+}
+
+.catalog-card[data-category="glass"]{
+
+    --cor-coleta:#43A047;
+
+    background:#F2F9F3;
 
 }
 
 .catalog-card[data-category="organic"]{
 
-    border-left-color:#8E5A2B;
+    --cor-coleta:#8D5A3B;
 
-    background:#FBF5EF;
+    background:#FAF4F0;
 
 }
 
-/* No escuro, os tons claros de fundo por categoria ficariam
-   "lavados" — usa a mesma cor de superfície pra todas, só a
-   borda colorida continua marcando a categoria. */
+/* No escuro, os tons claros de fundo ficariam "lavados" —
+   usa a cor de superfície pra todas; a borda colorida
+   continua marcando a categoria. */
 
 body.dark-mode .catalog-card[data-category]{
 
