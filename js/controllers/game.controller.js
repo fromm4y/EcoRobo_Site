@@ -5,16 +5,21 @@
    Responsável por controlar a tela do Minigame (jogo
    exportado do GDevelop, pasta game/, rodando num iframe).
 
-   Comunicação com o jogo via postMessage (ver game/index.html):
+   Ponte com o jogo (instalada PELO APP, de fora do iframe)
+   ----------------------------------------------------------
+   O jogo é da mesma origem, então o app acessa o "gdjs" de
+   dentro do iframe e registra um callback que roda a cada
+   quadro (registerRuntimeScenePostEventsCallback, API pública
+   do GDevelop). Com isso:
+   • esconde o "Abrindo minijogo..." quando a 1ª cena roda;
+   • pula o menu (START Scene) direto pra fase da categoria;
+   • percebe o fim da partida (cena "Vitória", ou volta pro
+     menu) e conta +1 jogo nas estatísticas.
 
-   App -> Jogo
-     { ecoRoboScene: "Ferro velho" }   pede pra abrir uma cena
-
-   Jogo -> App
-     { ecoRoboStatus: "ready" }         jogo terminou de carregar
-     { ecoRoboStatus: "gameFinished" }  jogador saiu da cena do
-                                        minijogo (conta como uma
-                                        partida jogada)
+   Por que não dentro de game/index.html? Antes era assim, e
+   toda reexportação do GDevelop apagava a ponte e travava a
+   tela (Rodada 23 e export de 14/12/2026). Agora a pasta game/
+   pode ser substituída inteira pelo export novo, sem edição.
 ========================================================== */
 
 import {
@@ -100,36 +105,6 @@ from
 const CATEGORIA_KEY = "gameCategory";
 
 /* ==========================================================
-   Listener de mensagens do jogo atualmente ativo.
-
-   Guardado num módulo (não local à função) pra poder ser
-   removido explicitamente — sem isso, cada visita à tela do
-   Jogo empilhava um novo listener em "window" (que nunca é
-   recriado entre navegações), e os antigos continuavam vivos
-   com referência a um <iframe> que já tinha sido destruído
-   pela troca de página (app.innerHTML). Se uma mensagem ainda
-   chegasse pra um desses listeners antigos, iframe.contentWindow
-   já era null → TypeError em postMessage().
-========================================================== */
-
-let listenerDeMensagemAtivo = null;
-
-// Ao sair da tela do Jogo pra qualquer outra página, derruba
-// o listener da mensagem — registrado uma única vez aqui
-// (nível de módulo, roda só quando o arquivo é importado, não
-// a cada navegação) já que "pageChanged" dispara pra toda
-// troca de página do app.
-document.addEventListener("pageChanged", (event) => {
-
-    if(event.detail !== "game"){
-
-        removerListenerDeMensagem();
-
-    }
-
-});
-
-/* ==========================================================
    Inicialização
 ========================================================== */
 
@@ -154,14 +129,16 @@ export async function initGameController(){
 }
 
 /* ==========================================================
-   Carrega o jogo dentro do iframe. A troca pra cena do
-   minijogo certo só é enviada depois que o jogo avisar que
-   está pronto ("ecoRoboStatus:ready") — antes da Rodada 17,
-   o comando era mandado assim que o iframe carregava (evento
-   "load"), mas isso só garante que o HTML/JS carregou, não
-   que o motor do jogo (PIXI + primeira cena) terminou de
-   inicializar. Em cenas mais pesadas isso chegava cedo demais
-   e a troca de cena falhava silenciosamente.
+   Nomes de cena com significado especial no projeto GDevelop
+   (conferir em game/data.js a cada reexportação)
+========================================================== */
+
+const CENA_MENU = "START Scene";
+
+const CENA_VITORIA = "Vitória";
+
+/* ==========================================================
+   Carrega o jogo
 ========================================================== */
 
 function carregarJogo(){
@@ -182,61 +159,68 @@ function carregarJogo(){
 
     }
 
-    // Remove o listener da visita anterior à tela do Jogo (se
-    // existir) antes de registrar o novo — ver comentário em
-    // listenerDeMensagemAtivo, acima.
-    removerListenerDeMensagem();
+    // "Jogar de novo" recarrega o jogo na mesma fase
+    const botaoDeNovo = document.getElementById("gameReplay");
 
-    listenerDeMensagemAtivo =
-        (event) => tratarMensagemDoJogo(event, iframe, cena, categoria);
+    if(botaoDeNovo){
 
-    window.addEventListener("message", listenerDeMensagemAtivo);
+        botaoDeNovo.onclick = () => abrirJogo(iframe, cena, categoria);
+
+    }
+
+    abrirJogo(iframe, cena, categoria);
+
+}
+
+function abrirJogo(iframe, cena, categoria){
+
+    document.getElementById("gameLoadingOverlay")?.classList.remove("hidden");
+
+    document.getElementById("gameEnd")?.classList.add("hidden");
+
+    iframe.addEventListener(
+
+        "load",
+
+        () => instalarPonte(iframe, cena, categoria),
+
+        { once: true }
+
+    );
+
+    // Força recarregar mesmo se o src for igual (Jogar de novo)
+    iframe.src = "about:blank";
 
     iframe.src = "game/index.html";
 
 }
 
-function removerListenerDeMensagem(){
-
-    if(!listenerDeMensagemAtivo){
-
-        return;
-
-    }
-
-    window.removeEventListener("message", listenerDeMensagemAtivo);
-
-    listenerDeMensagemAtivo = null;
-
-}
-
 /* ==========================================================
-   Mensagens vindas do jogo
+   Ponte (ver cabeçalho do arquivo)
 ========================================================== */
 
-function tratarMensagemDoJogo(event, iframe, cena, categoria){
+function instalarPonte(iframe, cena, categoria){
 
-    const status = event.data?.ecoRoboStatus;
+    let janela;
 
-    if(!status){
+    try{
 
-        return;
+        janela = iframe.contentWindow;
 
     }
 
-    if(status === "ready"){
+    catch(erro){
 
-        if(cena && iframe?.contentWindow){
+        janela = null;
 
-            iframe.contentWindow.postMessage(
+    }
 
-                { ecoRoboScene: cena },
+    const gdjs = janela?.gdjs;
 
-                "*"
+    if(typeof gdjs?.registerRuntimeScenePostEventsCallback !== "function"){
 
-            );
-
-        }
+        // Jogo abre do mesmo jeito; só não pula pra fase certa
+        console.warn("[EcoRobo] Não deu pra conectar no jogo (gdjs indisponível).");
 
         esconderLoadingOverlay();
 
@@ -244,11 +228,91 @@ function tratarMensagemDoJogo(event, iframe, cena, categoria){
 
     }
 
-    if(status === "gameFinished"){
+    let comecou = false;
 
-        registrarPartidaJogada(categoria);
+    let ultimaCena = null;
 
-        return;
+    let estaNumaFase = false;
+
+    gdjs.registerRuntimeScenePostEventsCallback(runtimeScene => {
+
+        const nome = runtimeScene.getName();
+
+        if(!comecou){
+
+            comecou = true;
+
+            esconderLoadingOverlay();
+
+            if(cena && nome === CENA_MENU){
+
+                // Fora do quadro atual: trocar de cena no meio
+                // do próprio callback da cena é arriscado
+                janela.setTimeout(() => {
+
+                    try{
+
+                        runtimeScene.getGame().getSceneStack().replace(cena);
+
+                    }
+
+                    catch(erro){
+
+                        console.error("[EcoRobo] Não deu pra abrir a fase", cena, erro);
+
+                    }
+
+                }, 0);
+
+            }
+
+        }
+
+        if(nome === ultimaCena){
+
+            return;
+
+        }
+
+        ultimaCena = nome;
+
+        if(nome === CENA_VITORIA || nome === CENA_MENU){
+
+            if(estaNumaFase){
+
+                estaNumaFase = false;
+
+                aoTerminarPartida(nome === CENA_VITORIA, categoria);
+
+            }
+
+            return;
+
+        }
+
+        estaNumaFase = true;
+
+    });
+
+}
+
+function aoTerminarPartida(venceu, categoria){
+
+    registrarPartidaJogada(categoria).catch(erro => {
+
+        console.error("[EcoRobo] Erro ao salvar a partida", erro);
+
+    });
+
+    // Na Vitória o jogo para (não tem botão lá dentro), então
+    // o app oferece jogar de novo
+    if(venceu){
+
+        const fim = document.getElementById("gameEnd");
+
+        fim?.classList.remove("hidden");
+
+        fim?.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
     }
 
@@ -306,8 +370,8 @@ function atualizarSubtitulo(categoria, cena){
    fonte que a Home e o Perfil já leem (Firestore + cache
    local do app_state). Os minijogos ainda não têm uma
    condição clara de vitória/derrota dentro do GDevelop, então
-   por enquanto toda partida (sair da cena do minijogo) conta
-   igual, independente de pontuação.
+   cada partida que chega na Vitória (ou volta pro menu)
+   conta igual, independente de pontuação.
 ========================================================== */
 
 async function registrarPartidaJogada(){

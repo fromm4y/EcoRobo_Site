@@ -8,7 +8,7 @@ Leia o `README.md` primeiro (propósito, stack, estrutura). Aqui ficam as **regr
 - Todo texto que aparece pra pessoa usuária é em **pt-BR**.
 - **Nunca** colocar a `GEMINI_API_KEY` (ou qualquer segredo) em código do navegador. A IA passa sempre por `api/analisar-residuo.js`.
 - **Não inventar nem trocar assets da AR** (modelos `.glb`, marcadores, `targets.mind`) — são do Miguel. Mexer em `ar/` só pra integração com o app.
-- **Não editar o export do GDevelop** em `game/` — é do Nicolas.
+- **Não editar o export do GDevelop** em `game/` — é do Nicolas. Export novo = substituir a pasta inteira; a ponte com o app fica em `js/controllers/game.controller.js` (via `gdjs.registerRuntimeScenePostEventsCallback`), não no `game/index.html`. Cenas especiais: `START Scene` (menu) e `Vitória` (fim).
 - Sem URLs de imagem externas: placeholders em SVG inline.
 - Mudança estrutural grande (trocar router, framework, banco): propor plano e esperar confirmação.
 - O aviso de lixo **nunca** pode dizer que "foi enviada": o app só prepara a mensagem e abre o canal oficial.
@@ -45,4 +45,5 @@ Leia o `README.md` primeiro (propósito, stack, estrutura). Aqui ficam as **regr
 ## Estado atual (dez/2026)
 
 - ✅ IA, catálogo, quiz com nota no perfil, conquistas, Onde descartar, Avisar sobre lixo, login Google, regras, offline.
-- ⏳ Jogo: faltam fases de Papel e Orgânico. AR: faltam 5 marcadores + `.glb`. Ícones reais do PWA. Teste em celular real.
+- ✅ Jogo com as 5 categorias (Praia, Ferro velho, Fundo do Mar, Cidade, Jardim).
+- ⏳ AR: faltam 5 marcadores + `.glb`. Ícones reais do PWA. Teste em celular real.

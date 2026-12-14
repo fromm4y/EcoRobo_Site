@@ -7,6 +7,10 @@ gdjs.START_32SceneCode.GDFUNDO_9595DO_9595MARObjects1= [];
 gdjs.START_32SceneCode.GDFUNDO_9595DO_9595MARObjects2= [];
 gdjs.START_32SceneCode.GDPRAIAObjects1= [];
 gdjs.START_32SceneCode.GDPRAIAObjects2= [];
+gdjs.START_32SceneCode.GDCIDADEObjects1= [];
+gdjs.START_32SceneCode.GDCIDADEObjects2= [];
+gdjs.START_32SceneCode.GDJARDIMObjects1= [];
+gdjs.START_32SceneCode.GDJARDIMObjects2= [];
 gdjs.START_32SceneCode.GDPlayerObjects1= [];
 gdjs.START_32SceneCode.GDPlayerObjects2= [];
 gdjs.START_32SceneCode.GDLimiteRIGHTObjects1= [];
@@ -111,6 +115,50 @@ if (isConditionTrue_0) {
 }
 
 
+{
+
+gdjs.copyArray(runtimeScene.getObjects("CIDADE"), gdjs.START_32SceneCode.GDCIDADEObjects1);
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+for (var i = 0, k = 0, l = gdjs.START_32SceneCode.GDCIDADEObjects1.length;i<l;++i) {
+    if ( gdjs.START_32SceneCode.GDCIDADEObjects1[i].IsClicked(null) ) {
+        isConditionTrue_0 = true;
+        gdjs.START_32SceneCode.GDCIDADEObjects1[k] = gdjs.START_32SceneCode.GDCIDADEObjects1[i];
+        ++k;
+    }
+}
+gdjs.START_32SceneCode.GDCIDADEObjects1.length = k;
+if (isConditionTrue_0) {
+{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "Cidade", false);
+}
+}
+
+}
+
+
+{
+
+gdjs.copyArray(runtimeScene.getObjects("JARDIM"), gdjs.START_32SceneCode.GDJARDIMObjects1);
+
+let isConditionTrue_0 = false;
+isConditionTrue_0 = false;
+for (var i = 0, k = 0, l = gdjs.START_32SceneCode.GDJARDIMObjects1.length;i<l;++i) {
+    if ( gdjs.START_32SceneCode.GDJARDIMObjects1[i].IsClicked(null) ) {
+        isConditionTrue_0 = true;
+        gdjs.START_32SceneCode.GDJARDIMObjects1[k] = gdjs.START_32SceneCode.GDJARDIMObjects1[i];
+        ++k;
+    }
+}
+gdjs.START_32SceneCode.GDJARDIMObjects1.length = k;
+if (isConditionTrue_0) {
+{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "Jardim", false);
+}
+}
+
+}
+
+
 };
 
 gdjs.START_32SceneCode.func = function(runtimeScene) {
@@ -122,6 +170,10 @@ gdjs.START_32SceneCode.GDFUNDO_9595DO_9595MARObjects1.length = 0;
 gdjs.START_32SceneCode.GDFUNDO_9595DO_9595MARObjects2.length = 0;
 gdjs.START_32SceneCode.GDPRAIAObjects1.length = 0;
 gdjs.START_32SceneCode.GDPRAIAObjects2.length = 0;
+gdjs.START_32SceneCode.GDCIDADEObjects1.length = 0;
+gdjs.START_32SceneCode.GDCIDADEObjects2.length = 0;
+gdjs.START_32SceneCode.GDJARDIMObjects1.length = 0;
+gdjs.START_32SceneCode.GDJARDIMObjects2.length = 0;
 gdjs.START_32SceneCode.GDPlayerObjects1.length = 0;
 gdjs.START_32SceneCode.GDPlayerObjects2.length = 0;
 gdjs.START_32SceneCode.GDLimiteRIGHTObjects1.length = 0;
@@ -146,6 +198,10 @@ gdjs.START_32SceneCode.GDFUNDO_9595DO_9595MARObjects1.length = 0;
 gdjs.START_32SceneCode.GDFUNDO_9595DO_9595MARObjects2.length = 0;
 gdjs.START_32SceneCode.GDPRAIAObjects1.length = 0;
 gdjs.START_32SceneCode.GDPRAIAObjects2.length = 0;
+gdjs.START_32SceneCode.GDCIDADEObjects1.length = 0;
+gdjs.START_32SceneCode.GDCIDADEObjects2.length = 0;
+gdjs.START_32SceneCode.GDJARDIMObjects1.length = 0;
+gdjs.START_32SceneCode.GDJARDIMObjects2.length = 0;
 gdjs.START_32SceneCode.GDPlayerObjects1.length = 0;
 gdjs.START_32SceneCode.GDPlayerObjects2.length = 0;
 gdjs.START_32SceneCode.GDLimiteRIGHTObjects1.length = 0;

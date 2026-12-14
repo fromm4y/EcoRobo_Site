@@ -309,16 +309,16 @@ if (isConditionTrue_0) {
 
 };gdjs.PraiaCode.mapOfGDgdjs_9546PraiaCode_9546GDRed_95959595shipObjects2Objects = Hashtable.newFrom({"Red_ship": gdjs.PraiaCode.GDRed_9595shipObjects2});
 gdjs.PraiaCode.mapOfGDgdjs_9546PraiaCode_9546GDPlayer_95959595ShipObjects2Objects = Hashtable.newFrom({"Player_Ship": gdjs.PraiaCode.GDPlayer_9595ShipObjects2});
-gdjs.PraiaCode.asyncCallback12541876 = function (runtimeScene, asyncObjectsList) {
+gdjs.PraiaCode.asyncCallback15576580 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.PraiaCode.localVariables);
 gdjs.copyArray(runtimeScene.getObjects("Texto_de_Falha"), gdjs.PraiaCode.GDTexto_9595de_9595FalhaObjects2);
 {for(var i = 0, len = gdjs.PraiaCode.GDTexto_9595de_9595FalhaObjects2.length ;i < len;++i) {
-    gdjs.PraiaCode.GDTexto_9595de_9595FalhaObjects2[i].getBehavior("Tween").addObjectOpacityTween2("Texto_de_Falha", 255, "linear", 2, false);
+    gdjs.PraiaCode.GDTexto_9595de_9595FalhaObjects2[i].getBehavior("Tween").addObjectOpacityTween2("Texto_de_Falha", 255, runtimeScene.getGame().getNamedEasingsManager().resolve("linear", ""), 2, false);
 }
 }
 gdjs.PraiaCode.localVariables.length = 0;
 }
-gdjs.PraiaCode.idToCallbackMap.set(12541876, gdjs.PraiaCode.asyncCallback12541876);
+gdjs.PraiaCode.idToCallbackMap.set(15576580, gdjs.PraiaCode.asyncCallback15576580);
 gdjs.PraiaCode.eventsList2 = function(runtimeScene) {
 
 {
@@ -328,7 +328,7 @@ gdjs.PraiaCode.eventsList2 = function(runtimeScene) {
 {
 const asyncObjectsList = new gdjs.LongLivedObjectsList();
 asyncObjectsList.backupLocalVariablesContainers(gdjs.PraiaCode.localVariables);
-runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(1), (runtimeScene) => (gdjs.PraiaCode.asyncCallback12541876(runtimeScene, asyncObjectsList)), 12541876, asyncObjectsList);
+runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(1), (runtimeScene) => (gdjs.PraiaCode.asyncCallback15576580(runtimeScene, asyncObjectsList)), 15576580, asyncObjectsList);
 }
 }
 
@@ -506,13 +506,13 @@ gdjs.PraiaCode.eventsList2(runtimeScene);} //End of subevents
 gdjs.PraiaCode.mapOfGDgdjs_9546PraiaCode_9546GDGarrafaObjects2Objects = Hashtable.newFrom({"Garrafa": gdjs.PraiaCode.GDGarrafaObjects2});
 gdjs.PraiaCode.mapOfGDgdjs_9546PraiaCode_9546GDPlayer_95959595ShipObjects2Objects = Hashtable.newFrom({"Player_Ship": gdjs.PraiaCode.GDPlayer_9595ShipObjects2});
 gdjs.PraiaCode.mapOfGDgdjs_9546PraiaCode_9546GDGarrafa_95959595de_95959595LeiteObjects2Objects = Hashtable.newFrom({"Garrafa_de_Leite": gdjs.PraiaCode.GDGarrafa_9595de_9595LeiteObjects2});
-gdjs.PraiaCode.asyncCallback20338468 = function (runtimeScene, asyncObjectsList) {
+gdjs.PraiaCode.asyncCallback15582524 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.PraiaCode.localVariables);
-{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "START Scene", false);
+{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "Vitória", false);
 }
 gdjs.PraiaCode.localVariables.length = 0;
 }
-gdjs.PraiaCode.idToCallbackMap.set(20338468, gdjs.PraiaCode.asyncCallback20338468);
+gdjs.PraiaCode.idToCallbackMap.set(15582524, gdjs.PraiaCode.asyncCallback15582524);
 gdjs.PraiaCode.eventsList4 = function(runtimeScene) {
 
 {
@@ -522,7 +522,7 @@ gdjs.PraiaCode.eventsList4 = function(runtimeScene) {
 {
 const asyncObjectsList = new gdjs.LongLivedObjectsList();
 asyncObjectsList.backupLocalVariablesContainers(gdjs.PraiaCode.localVariables);
-runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(2), (runtimeScene) => (gdjs.PraiaCode.asyncCallback20338468(runtimeScene, asyncObjectsList)), 20338468, asyncObjectsList);
+runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(2), (runtimeScene) => (gdjs.PraiaCode.asyncCallback15582524(runtimeScene, asyncObjectsList)), 15582524, asyncObjectsList);
 }
 }
 
@@ -632,7 +632,7 @@ gdjs.copyArray(runtimeScene.getObjects("Texto_de_Finalização"), gdjs.PraiaCode
 }
 }
 {for(var i = 0, len = gdjs.PraiaCode.GDTexto_9595de_9595Finaliza_95231_95227oObjects1.length ;i < len;++i) {
-    gdjs.PraiaCode.GDTexto_9595de_9595Finaliza_95231_95227oObjects1[i].getBehavior("Tween").addObjectOpacityTween2("Texto_de_Finalização", 255, "linear", 2, false);
+    gdjs.PraiaCode.GDTexto_9595de_9595Finaliza_95231_95227oObjects1[i].getBehavior("Tween").addObjectOpacityTween2("Texto_de_Finalização", 255, runtimeScene.getGame().getNamedEasingsManager().resolve("linear", ""), 2, false);
 }
 }
 
@@ -643,13 +643,13 @@ gdjs.PraiaCode.eventsList4(runtimeScene);} //End of subevents
 }
 
 
-};gdjs.PraiaCode.asyncCallback20803348 = function (runtimeScene, asyncObjectsList) {
+};gdjs.PraiaCode.asyncCallback15583540 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.PraiaCode.localVariables);
 {runtimeScene.getGame().getVariables().getFromIndex(0).setBoolean(true);
 }
 gdjs.PraiaCode.localVariables.length = 0;
 }
-gdjs.PraiaCode.idToCallbackMap.set(20803348, gdjs.PraiaCode.asyncCallback20803348);
+gdjs.PraiaCode.idToCallbackMap.set(15583540, gdjs.PraiaCode.asyncCallback15583540);
 gdjs.PraiaCode.eventsList6 = function(runtimeScene, asyncObjectsList) {
 
 {
@@ -660,19 +660,19 @@ const parentAsyncObjectsList = asyncObjectsList;
 {
 const asyncObjectsList = gdjs.LongLivedObjectsList.from(parentAsyncObjectsList);
 asyncObjectsList.backupLocalVariablesContainers(gdjs.PraiaCode.localVariables);
-runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(4), (runtimeScene) => (gdjs.PraiaCode.asyncCallback20803348(runtimeScene, asyncObjectsList)), 20803348, asyncObjectsList);
+runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(4), (runtimeScene) => (gdjs.PraiaCode.asyncCallback15583540(runtimeScene, asyncObjectsList)), 15583540, asyncObjectsList);
 }
 }
 
 }
 
 
-};gdjs.PraiaCode.asyncCallback13374876 = function (runtimeScene, asyncObjectsList) {
+};gdjs.PraiaCode.asyncCallback15584052 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.PraiaCode.localVariables);
 gdjs.copyArray(asyncObjectsList.getObjects("Texto_de_Inicio"), gdjs.PraiaCode.GDTexto_9595de_9595InicioObjects2);
 
 {for(var i = 0, len = gdjs.PraiaCode.GDTexto_9595de_9595InicioObjects2.length ;i < len;++i) {
-    gdjs.PraiaCode.GDTexto_9595de_9595InicioObjects2[i].getBehavior("Tween").addObjectOpacityTween2("Texto_de_Inicio", 0, "linear", 2, true);
+    gdjs.PraiaCode.GDTexto_9595de_9595InicioObjects2[i].getBehavior("Tween").addObjectOpacityTween2("Texto_de_Inicio", 0, runtimeScene.getGame().getNamedEasingsManager().resolve("linear", ""), 2, true);
 }
 }
 
@@ -680,7 +680,7 @@ gdjs.copyArray(asyncObjectsList.getObjects("Texto_de_Inicio"), gdjs.PraiaCode.GD
 gdjs.PraiaCode.eventsList6(runtimeScene, asyncObjectsList);} //End of subevents
 gdjs.PraiaCode.localVariables.length = 0;
 }
-gdjs.PraiaCode.idToCallbackMap.set(13374876, gdjs.PraiaCode.asyncCallback13374876);
+gdjs.PraiaCode.idToCallbackMap.set(15584052, gdjs.PraiaCode.asyncCallback15584052);
 gdjs.PraiaCode.eventsList7 = function(runtimeScene) {
 
 {
@@ -691,7 +691,7 @@ gdjs.PraiaCode.eventsList7 = function(runtimeScene) {
 const asyncObjectsList = new gdjs.LongLivedObjectsList();
 asyncObjectsList.backupLocalVariablesContainers(gdjs.PraiaCode.localVariables);
 for (const obj of gdjs.PraiaCode.GDTexto_9595de_9595InicioObjects1) asyncObjectsList.addObject("Texto_de_Inicio", obj);
-runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(3), (runtimeScene) => (gdjs.PraiaCode.asyncCallback13374876(runtimeScene, asyncObjectsList)), 13374876, asyncObjectsList);
+runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(3), (runtimeScene) => (gdjs.PraiaCode.asyncCallback15584052(runtimeScene, asyncObjectsList)), 15584052, asyncObjectsList);
 }
 }
 
@@ -713,7 +713,7 @@ gdjs.copyArray(runtimeScene.getObjects("Texto_de_Inicio"), gdjs.PraiaCode.GDText
 }
 }
 {for(var i = 0, len = gdjs.PraiaCode.GDTexto_9595de_9595InicioObjects1.length ;i < len;++i) {
-    gdjs.PraiaCode.GDTexto_9595de_9595InicioObjects1[i].getBehavior("Tween").addObjectOpacityTween2("Texto_de_Inicio", 255, "linear", 2, false);
+    gdjs.PraiaCode.GDTexto_9595de_9595InicioObjects1[i].getBehavior("Tween").addObjectOpacityTween2("Texto_de_Inicio", 255, runtimeScene.getGame().getNamedEasingsManager().resolve("linear", ""), 2, false);
 }
 }
 

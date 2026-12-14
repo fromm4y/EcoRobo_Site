@@ -362,13 +362,13 @@ gdjs.copyArray(runtimeScene.getObjects("NumeroPerdido"), gdjs.Fundo_32do_32MarCo
 }
 
 
-};gdjs.Fundo_32do_32MarCode.asyncCallback14764716 = function (runtimeScene, asyncObjectsList) {
+};gdjs.Fundo_32do_32MarCode.asyncCallback15511108 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Fundo_32do_32MarCode.localVariables);
 {runtimeScene.getGame().getVariables().getFromIndex(0).setBoolean(true);
 }
 gdjs.Fundo_32do_32MarCode.localVariables.length = 0;
 }
-gdjs.Fundo_32do_32MarCode.idToCallbackMap.set(14764716, gdjs.Fundo_32do_32MarCode.asyncCallback14764716);
+gdjs.Fundo_32do_32MarCode.idToCallbackMap.set(15511108, gdjs.Fundo_32do_32MarCode.asyncCallback15511108);
 gdjs.Fundo_32do_32MarCode.eventsList3 = function(runtimeScene, asyncObjectsList) {
 
 {
@@ -379,19 +379,19 @@ const parentAsyncObjectsList = asyncObjectsList;
 {
 const asyncObjectsList = gdjs.LongLivedObjectsList.from(parentAsyncObjectsList);
 asyncObjectsList.backupLocalVariablesContainers(gdjs.Fundo_32do_32MarCode.localVariables);
-runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(2), (runtimeScene) => (gdjs.Fundo_32do_32MarCode.asyncCallback14764716(runtimeScene, asyncObjectsList)), 14764716, asyncObjectsList);
+runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(2), (runtimeScene) => (gdjs.Fundo_32do_32MarCode.asyncCallback15511108(runtimeScene, asyncObjectsList)), 15511108, asyncObjectsList);
 }
 }
 
 }
 
 
-};gdjs.Fundo_32do_32MarCode.asyncCallback14764980 = function (runtimeScene, asyncObjectsList) {
+};gdjs.Fundo_32do_32MarCode.asyncCallback15511372 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Fundo_32do_32MarCode.localVariables);
 gdjs.copyArray(asyncObjectsList.getObjects("TextoDeInicio"), gdjs.Fundo_32do_32MarCode.GDTextoDeInicioObjects2);
 
 {for(var i = 0, len = gdjs.Fundo_32do_32MarCode.GDTextoDeInicioObjects2.length ;i < len;++i) {
-    gdjs.Fundo_32do_32MarCode.GDTextoDeInicioObjects2[i].getBehavior("Tween").addObjectOpacityTween2("TextoDeInicio", 0, "linear", 1, true);
+    gdjs.Fundo_32do_32MarCode.GDTextoDeInicioObjects2[i].getBehavior("Tween").addObjectOpacityTween2("TextoDeInicio", 0, runtimeScene.getGame().getNamedEasingsManager().resolve("linear", ""), 1, true);
 }
 }
 
@@ -399,7 +399,7 @@ gdjs.copyArray(asyncObjectsList.getObjects("TextoDeInicio"), gdjs.Fundo_32do_32M
 gdjs.Fundo_32do_32MarCode.eventsList3(runtimeScene, asyncObjectsList);} //End of subevents
 gdjs.Fundo_32do_32MarCode.localVariables.length = 0;
 }
-gdjs.Fundo_32do_32MarCode.idToCallbackMap.set(14764980, gdjs.Fundo_32do_32MarCode.asyncCallback14764980);
+gdjs.Fundo_32do_32MarCode.idToCallbackMap.set(15511372, gdjs.Fundo_32do_32MarCode.asyncCallback15511372);
 gdjs.Fundo_32do_32MarCode.eventsList4 = function(runtimeScene) {
 
 {
@@ -410,7 +410,7 @@ gdjs.Fundo_32do_32MarCode.eventsList4 = function(runtimeScene) {
 const asyncObjectsList = new gdjs.LongLivedObjectsList();
 asyncObjectsList.backupLocalVariablesContainers(gdjs.Fundo_32do_32MarCode.localVariables);
 for (const obj of gdjs.Fundo_32do_32MarCode.GDTextoDeInicioObjects1) asyncObjectsList.addObject("TextoDeInicio", obj);
-runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(3), (runtimeScene) => (gdjs.Fundo_32do_32MarCode.asyncCallback14764980(runtimeScene, asyncObjectsList)), 14764980, asyncObjectsList);
+runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(3), (runtimeScene) => (gdjs.Fundo_32do_32MarCode.asyncCallback15511372(runtimeScene, asyncObjectsList)), 15511372, asyncObjectsList);
 }
 }
 
@@ -432,7 +432,7 @@ gdjs.copyArray(runtimeScene.getObjects("TextoDeInicio"), gdjs.Fundo_32do_32MarCo
 }
 }
 {for(var i = 0, len = gdjs.Fundo_32do_32MarCode.GDTextoDeInicioObjects1.length ;i < len;++i) {
-    gdjs.Fundo_32do_32MarCode.GDTextoDeInicioObjects1[i].getBehavior("Tween").addObjectOpacityTween2("TextoDeInicio", 255, "linear", 1, false);
+    gdjs.Fundo_32do_32MarCode.GDTextoDeInicioObjects1[i].getBehavior("Tween").addObjectOpacityTween2("TextoDeInicio", 255, runtimeScene.getGame().getNamedEasingsManager().resolve("linear", ""), 1, false);
 }
 }
 
@@ -453,7 +453,7 @@ isConditionTrue_0 = false;
 {isConditionTrue_0 = (runtimeScene.getGame().getVariables().getFromIndex(2).getAsNumber() >= 10);
 }
 if (isConditionTrue_0) {
-{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "START Scene", false);
+{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "Vitória", false);
 }
 }
 

@@ -27,7 +27,7 @@ O **EcoRobo** é um app web (PWA) de educação ambiental pensado pra Barueri/SP
 | **Câmera → Resultado** | Foto comprimida no navegador → `POST /api/analisar-residuo` → categoria, lixeira, decomposição, dicas, quiz e botões de Jogo/AR |
 | **Quiz** | 3 perguntas sorteadas (de 5) por categoria; a nota vai pro perfil |
 | **Catálogo / Detalhe** | Tudo que a pessoa já escaneou, com filtro por categoria |
-| **Jogo** | Minijogo GDevelop (iframe) — abre direto na fase da categoria |
+| **Jogo** | Minijogo GDevelop (iframe) — abre direto na fase da categoria; ao vencer, oferece "Jogar de novo" |
 | **Realidade Aumentada** | MindAR (iframe) com modelo 3D sobre um marcador |
 | **Onde descartar** | 27 pontos de Barueri (ecopontos, pilhas, eletrônicos), busca, filtros, "Como chegar" |
 | **Avisar sobre lixo** | Formulário → mensagem pronta → OUV, WhatsApp, e-mail, telefone ou compartilhar |
@@ -100,8 +100,8 @@ Fonte única: **`utils/categories.js`**. Toda comparação usa a **chave canôni
 | `plastic` | Plástico | Vermelho | 1,5 kg | Praia |
 | `metal` | Metal | Amarelo | 2 kg | Ferro velho |
 | `glass` | Vidro | Verde | 0,3 kg | Fundo do Mar |
-| `paper` | Papel | Azul | 0,9 kg | *(falta)* |
-| `organic` | Orgânico | Marrom | 0,1 kg | *(falta)* |
+| `paper` | Papel | Azul | 0,9 kg | Cidade |
+| `organic` | Orgânico | Marrom | 0,1 kg | Jardim |
 
 \* estimativa educativa.
 
@@ -156,7 +156,6 @@ npx vercel dev
 
 ## 🚧 Próximos passos
 
-- Fases de **Papel** e **Orgânico** no jogo
 - **5 marcadores + 5 modelos `.glb`** na AR (hoje só o de teste)
 - Ícones reais do PWA
 - Confirmar horários dos ecopontos
