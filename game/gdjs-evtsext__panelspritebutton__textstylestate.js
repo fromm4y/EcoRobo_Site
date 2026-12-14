@@ -46,12 +46,9 @@ gdjs.evtsExt__PanelSpriteButton__TextStyleState.TextStyleState = class TextStyle
     return true;
   }
 
-  // Network sync:
-  getNetworkSyncData(syncOptions) {
+  getProperties() {
     return {
-      ...super.getNetworkSyncData(syncOptions),
-      props: {
-        
+      
     ShouldEnableOutlineOnHover: this._behaviorData.ShouldEnableOutlineOnHover,
     HoverColor: this._behaviorData.HoverColor,
     ShouldEnableShadowOnHover: this._behaviorData.ShouldEnableShadowOnHover,
@@ -59,7 +56,14 @@ gdjs.evtsExt__PanelSpriteButton__TextStyleState.TextStyleState = class TextStyle
     IsHovered: this._behaviorData.IsHovered,
     IdleFontSize: this._behaviorData.IdleFontSize,
     IdleColor: this._behaviorData.IdleColor,
-      }
+    };
+  }
+
+  // Network sync:
+  getNetworkSyncData(syncOptions) {
+    return {
+      ...super.getNetworkSyncData(syncOptions),
+      props: this.getProperties()
     };
   }
   updateFromNetworkSyncData(networkSyncData, options) {
@@ -554,7 +558,7 @@ gdjs.evtsExt__PanelSpriteButton__TextStyleState.TextStyleState.prototype.ColorCo
 gdjs.evtsExt__PanelSpriteButton__TextStyleState.TextStyleState.prototype.ColorContext.GDObjectObjects1= [];
 
 
-gdjs.evtsExt__PanelSpriteButton__TextStyleState.TextStyleState.prototype.ColorContext.userFunc0xf61100 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
+gdjs.evtsExt__PanelSpriteButton__TextStyleState.TextStyleState.prototype.ColorContext.userFunc0x15452e0 = function GDJSInlineCode(runtimeScene, eventsFunctionContext) {
 "use strict";
 /** @type {gdjs.TextRuntimeObject} */
 const object = eventsFunctionContext.getObjects("Object")[0];
@@ -566,7 +570,7 @@ gdjs.evtsExt__PanelSpriteButton__TextStyleState.TextStyleState.prototype.ColorCo
 {
 
 
-gdjs.evtsExt__PanelSpriteButton__TextStyleState.TextStyleState.prototype.ColorContext.userFunc0xf61100(runtimeScene, eventsFunctionContext);
+gdjs.evtsExt__PanelSpriteButton__TextStyleState.TextStyleState.prototype.ColorContext.userFunc0x15452e0(runtimeScene, eventsFunctionContext);
 
 }
 

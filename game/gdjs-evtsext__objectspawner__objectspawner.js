@@ -52,12 +52,9 @@ gdjs.evtsExt__ObjectSpawner__ObjectSpawner.ObjectSpawner = class ObjectSpawner e
     return true;
   }
 
-  // Network sync:
-  getNetworkSyncData(syncOptions) {
+  getProperties() {
     return {
-      ...super.getNetworkSyncData(syncOptions),
-      props: {
-        
+      
     SpawnPeriod: this._behaviorData.SpawnPeriod,
     OffsetX: this._behaviorData.OffsetX,
     OffsetY: this._behaviorData.OffsetY,
@@ -67,7 +64,14 @@ gdjs.evtsExt__ObjectSpawner__ObjectSpawner.ObjectSpawner = class ObjectSpawner e
     SpawnerCapacity: this._behaviorData.SpawnerCapacity,
     UnlimitedCapacity: this._behaviorData.UnlimitedCapacity,
     RandomPosition: this._behaviorData.RandomPosition,
-      }
+    };
+  }
+
+  // Network sync:
+  getNetworkSyncData(syncOptions) {
+    return {
+      ...super.getNetworkSyncData(syncOptions),
+      props: this.getProperties()
     };
   }
   updateFromNetworkSyncData(networkSyncData, options) {
@@ -517,7 +521,7 @@ isConditionTrue_0 = false;
 }
 if (isConditionTrue_0) {
 isConditionTrue_0 = false;
-{isConditionTrue_0 = eventsFunctionContext.getOnceTriggers().triggerOnce(14435612);
+{isConditionTrue_0 = eventsFunctionContext.getOnceTriggers().triggerOnce(15130716);
 }
 }
 if (isConditionTrue_0) {
@@ -759,7 +763,7 @@ if (isConditionTrue_0) {
     gdjs.evtsExt__ObjectSpawner__ObjectSpawner.ObjectSpawner.prototype.SpawnObjectContext.GDObjectObjects1[i].resetTimer("__ObjectSpawner.SpawnTimer");
 }
 }
-{eventsFunctionContext.getObjects("Object")[0].getBehavior(eventsFunctionContext.getBehaviorName("Behavior"))._setSpawnerCapacity(eventsFunctionContext.getObjects("Object")[0].getBehavior(eventsFunctionContext.getBehaviorName("Behavior"))._getSpawnerCapacity()-1)
+{eventsFunctionContext.getObjects("Object")[0].getBehavior(eventsFunctionContext.getBehaviorName("Behavior"))._setSpawnerCapacity(eventsFunctionContext.getObjects("Object")[0].getBehavior(eventsFunctionContext.getBehaviorName("Behavior"))._getSpawnerCapacity()-(1))
 }
 {eventsFunctionContext.getObjects("Object")[0].getBehavior(eventsFunctionContext.getBehaviorName("Behavior"))._setJustSpawnedAnObject(true)
 }

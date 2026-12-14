@@ -31,9 +31,8 @@
 
         <!-- ==========================================
              Cobre a splash padrão do GDevelop (e o
-             carregamento inicial) até o jogo avisar que
-             está pronto — ver "ecoRoboStatus:ready" em
-             game/index.html e game.controller.js.
+             carregamento inicial) até a primeira cena do
+             jogo rodar — ver a ponte em game.controller.js.
         =========================================== -->
 
         <div id="gameLoadingOverlay" class="game-loading-overlay">
@@ -55,6 +54,19 @@
             allow="autoplay">
 
         </iframe>
+
+    </section>
+
+    <!-- Aparece quando a fase chega na cena "Vitória" -->
+    <section id="gameEnd" class="game-end hidden" aria-live="polite">
+
+        <p>🏆 Fase concluída! Mandou bem 💚</p>
+
+        <button id="gameReplay" type="button" class="primary-button">
+
+            🔄 Jogar de novo
+
+        </button>
 
     </section>
 

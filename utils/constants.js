@@ -164,7 +164,15 @@ export const GAME_SCENE_BY_CATEGORY = {
 
     // Cena nova (Rodada 23) — tema praia/oceano (Red ship, White
     // ship, Milk Plastic, Bottle 3 etc.), confirmada em game/data.js.
-    plastic: "Praia"
+    plastic: "Praia",
+
+    // Export de 14/12/2026: flappy na cidade coletando
+    // aviõezinhos de papel
+    paper: "Cidade",
+
+    // Export de 14/12/2026: trator coletando restos de comida
+    // na floresta
+    organic: "Jardim"
 
 };
 

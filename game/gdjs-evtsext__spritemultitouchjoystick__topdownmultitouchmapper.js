@@ -37,17 +37,21 @@ gdjs.evtsExt__SpriteMultitouchJoystick__TopDownMultitouchMapper.TopDownMultitouc
     return true;
   }
 
-  // Network sync:
-  getNetworkSyncData(syncOptions) {
+  getProperties() {
     return {
-      ...super.getNetworkSyncData(syncOptions),
-      props: {
-        
+      
     TopDownMovement: this._behaviorData.TopDownMovement,
     ControllerIdentifier: this._behaviorData.ControllerIdentifier,
     JoystickIdentifier: this._behaviorData.JoystickIdentifier,
     StickMode: this._behaviorData.StickMode,
-      }
+    };
+  }
+
+  // Network sync:
+  getNetworkSyncData(syncOptions) {
+    return {
+      ...super.getNetworkSyncData(syncOptions),
+      props: this.getProperties()
     };
   }
   updateFromNetworkSyncData(networkSyncData, options) {

@@ -169,3 +169,46 @@
     }
 
 }
+
+/* ---------------- Fim da fase ---------------- */
+
+.game-end{
+
+    max-width:480px;
+
+    margin:16px auto 0;
+
+    padding:16px;
+
+    border-radius:18px;
+
+    background:var(--surface-color);
+
+    box-shadow:0 6px 20px rgba(0,0,0,.06);
+
+    text-align:center;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.game-end.hidden{
+
+    display:none;
+
+}
+
+.game-end p{
+
+    margin:0;
+
+    font-weight:600;
+
+    color:var(--primary);
+
+}
+

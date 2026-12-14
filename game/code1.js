@@ -214,13 +214,13 @@ gdjs.Ferro_32velhoCode.mapOfGDgdjs_9546Ferro_959532velhoCode_9546GDPlayerObjects
 gdjs.Ferro_32velhoCode.mapOfGDgdjs_9546Ferro_959532velhoCode_9546GDColetavel_95959595LataDeConservaObjects2Objects = Hashtable.newFrom({"Coletavel_LataDeConserva": gdjs.Ferro_32velhoCode.GDColetavel_9595LataDeConservaObjects2});
 gdjs.Ferro_32velhoCode.mapOfGDgdjs_9546Ferro_959532velhoCode_9546GDPlayerObjects2Objects = Hashtable.newFrom({"Player": gdjs.Ferro_32velhoCode.GDPlayerObjects2});
 gdjs.Ferro_32velhoCode.mapOfGDgdjs_9546Ferro_959532velhoCode_9546GDColetavel_95959595LataObjects2Objects = Hashtable.newFrom({"Coletavel_Lata": gdjs.Ferro_32velhoCode.GDColetavel_9595LataObjects2});
-gdjs.Ferro_32velhoCode.asyncCallback14701988 = function (runtimeScene, asyncObjectsList) {
+gdjs.Ferro_32velhoCode.asyncCallback15449188 = function (runtimeScene, asyncObjectsList) {
 asyncObjectsList.restoreLocalVariablesContainers(gdjs.Ferro_32velhoCode.localVariables);
-{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "START Scene", false);
+{gdjs.evtTools.runtimeScene.replaceScene(runtimeScene, "Vitória", false);
 }
 gdjs.Ferro_32velhoCode.localVariables.length = 0;
 }
-gdjs.Ferro_32velhoCode.idToCallbackMap.set(14701988, gdjs.Ferro_32velhoCode.asyncCallback14701988);
+gdjs.Ferro_32velhoCode.idToCallbackMap.set(15449188, gdjs.Ferro_32velhoCode.asyncCallback15449188);
 gdjs.Ferro_32velhoCode.eventsList2 = function(runtimeScene) {
 
 {
@@ -230,7 +230,7 @@ gdjs.Ferro_32velhoCode.eventsList2 = function(runtimeScene) {
 {
 const asyncObjectsList = new gdjs.LongLivedObjectsList();
 asyncObjectsList.backupLocalVariablesContainers(gdjs.Ferro_32velhoCode.localVariables);
-runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(2), (runtimeScene) => (gdjs.Ferro_32velhoCode.asyncCallback14701988(runtimeScene, asyncObjectsList)), 14701988, asyncObjectsList);
+runtimeScene.getAsyncTasksManager().addTask(gdjs.evtTools.runtimeScene.wait(2), (runtimeScene) => (gdjs.Ferro_32velhoCode.asyncCallback15449188(runtimeScene, asyncObjectsList)), 15449188, asyncObjectsList);
 }
 }
 
@@ -356,7 +356,7 @@ isConditionTrue_0 = false;
 if (isConditionTrue_0) {
 gdjs.copyArray(runtimeScene.getObjects("TEXTO_DE_FINALIZAÇÃO"), gdjs.Ferro_32velhoCode.GDTEXTO_9595DE_9595FINALIZA_95199_95195OObjects1);
 {for(var i = 0, len = gdjs.Ferro_32velhoCode.GDTEXTO_9595DE_9595FINALIZA_95199_95195OObjects1.length ;i < len;++i) {
-    gdjs.Ferro_32velhoCode.GDTEXTO_9595DE_9595FINALIZA_95199_95195OObjects1[i].getBehavior("Tween").addObjectOpacityTween2("TxtFinalizacao", 255, "linear", 0.5, false);
+    gdjs.Ferro_32velhoCode.GDTEXTO_9595DE_9595FINALIZA_95199_95195OObjects1[i].getBehavior("Tween").addObjectOpacityTween2("TxtFinalizacao", 255, runtimeScene.getGame().getNamedEasingsManager().resolve("linear", ""), 0.5, false);
 }
 }
 
