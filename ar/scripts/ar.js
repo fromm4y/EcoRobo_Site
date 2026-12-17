@@ -51,11 +51,14 @@ const CATEGORIA_PADRAO = "plastic";
 ========================================================== */
 
 /* Tamanho (em larguras do marcador) do maior lado do modelo */
-const TAMANHO_UM_MODELO = 0.7;
+const TAMANHO_UM_MODELO = 0.9;
 
-const TAMANHO_VARIOS_MODELOS = 0.45;
+const TAMANHO_VARIOS_MODELOS = 0.6;
 
-const ESPACO_ENTRE_MODELOS = 0.5;
+/* Vão entre modelos e largura máxima do conjunto */
+const ESPACO_ENTRE_MODELOS = 0.04;
+
+const LARGURA_MAXIMA = 1;
 
 export async function iniciarAR() {
 
@@ -230,18 +233,38 @@ async function montarModelos(categoria) {
 
   );
 
-  modelos.filter(Boolean).forEach((modelo, indice, lista) => {
+  // Lado a lado pela largura REAL de cada um (espaço fixo fazia
+  // a fileira larga de garrafas plásticas sair do cartão)
+  let proximoX = 0;
+
+  modelos.filter(Boolean).forEach((modelo) => {
 
     ajustarMateriais(modelo);
 
     const encaixado = encaixar(modelo, tamanho);
 
-    encaixado.position.x =
-      (indice - (lista.length - 1) / 2) * ESPACO_ENTRE_MODELOS;
+    const largura =
+      new THREE.Box3().setFromObject(encaixado).getSize(new THREE.Vector3()).x;
+
+    encaixado.position.x = proximoX + largura / 2;
+
+    proximoX += largura + ESPACO_ENTRE_MODELOS;
 
     grupo.add(encaixado);
 
   });
+
+  // Se o conjunto ficou mais largo que o cartão, encolhe tudo
+  const larguraTotal =
+    new THREE.Box3().setFromObject(grupo).getSize(new THREE.Vector3()).x;
+
+  if (larguraTotal > LARGURA_MAXIMA) {
+
+    grupo.scale.setScalar(LARGURA_MAXIMA / larguraTotal);
+
+  }
+
+  centralizarNoCartao(grupo);
 
   return grupo;
 
@@ -330,6 +353,25 @@ function ajustarMateriais(modelo) {
     });
 
   });
+
+}
+
+/* Centraliza o conjunto (1 ou 2 modelos) no meio do cartão.
+   Fica no plano do cartão (z centralizado): trazer pra frente
+   aproxima da câmera e a perspectiva amplia demais (testado). */
+function centralizarNoCartao(grupo) {
+
+  const caixa = new THREE.Box3().setFromObject(grupo);
+
+  if (caixa.isEmpty()) {
+
+    return;
+
+  }
+
+  const centro = caixa.getCenter(new THREE.Vector3());
+
+  grupo.position.set(-centro.x, -centro.y, -centro.z);
 
 }
 
