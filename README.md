@@ -28,7 +28,7 @@ O **EcoRobo** é um app web (PWA) de educação ambiental pensado pra Barueri/SP
 | **Quiz** | 3 perguntas sorteadas (de 5) por categoria; a nota vai pro perfil |
 | **Catálogo / Detalhe** | Tudo que a pessoa já escaneou, com filtro por categoria |
 | **Jogo** | Minijogo GDevelop (iframe) — abre direto na fase da categoria; ao vencer, oferece "Jogar de novo" |
-| **Realidade Aumentada** | MindAR (iframe) com modelo 3D sobre um marcador |
+| **Realidade Aumentada** | MindAR (iframe): aponte pro cartão do EcoRobo (`ar/marcadores/`) e os modelos 3D da categoria aparecem em cima |
 | **Onde descartar** | 27 pontos de Barueri (ecopontos, pilhas, eletrônicos), busca, filtros, "Como chegar" |
 | **Avisar sobre lixo** | Formulário → mensagem pronta → OUV, WhatsApp, e-mail, telefone ou compartilhar |
 | **Perfil** | Estatísticas, conquistas, nota do quiz, tema claro/escuro |
@@ -156,10 +156,9 @@ npx vercel dev
 
 ## 🚧 Próximos passos
 
-- **5 marcadores + 5 modelos `.glb`** na AR (hoje só o de teste)
 - Ícones reais do PWA
 - Confirmar horários dos ecopontos
-- Testes em celular de verdade (câmera, toque, AR com `ar/marcador-teste.png`)
+- Testes em celular de verdade (câmera, toque, AR com os cartões de `ar/marcadores/`)
 
 ---
 

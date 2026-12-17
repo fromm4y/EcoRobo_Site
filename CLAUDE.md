@@ -27,7 +27,7 @@ Leia o `README.md` primeiro (propósito, stack, estrutura). Aqui ficam as **regr
 - Fonte única: `utils/categories.js`. Compare **sempre** com `normalizarCategoria()` / `mesmaCategoria()`, nunca com string crua.
 - Mostrar na tela: `rotuloCategoria()`.
 - Firestore guarda o rótulo em `category` (compatível com dados antigos) e, nos itens novos, `categoryKey`.
-- A AR (`MODELO_POR_CATEGORIA`) recebe o **rótulo** em português; o jogo (`GAME_SCENE_BY_CATEGORY`) e o quiz são indexados pela **chave**.
+- O jogo (`GAME_SCENE_BY_CATEGORY`), o quiz e a AR (`MODELOS_POR_CATEGORIA` e `ar/targets/<chave>.mind`) são indexados pela **chave**; a AR normaliza o que recebe do app.
 
 ## Segurança
 
@@ -46,4 +46,5 @@ Leia o `README.md` primeiro (propósito, stack, estrutura). Aqui ficam as **regr
 
 - ✅ IA, catálogo, quiz com nota no perfil, conquistas, Onde descartar, Avisar sobre lixo, login Google, regras, offline.
 - ✅ Jogo com as 5 categorias (Praia, Ferro velho, Fundo do Mar, Cidade, Jardim).
-- ⏳ AR: faltam 5 marcadores + `.glb`. Ícones reais do PWA. Teste em celular real.
+- ✅ AR com os modelos e cartões do Miguel. Um `.mind` por categoria porque os cartões são parecidos demais em P&B (ver `ar/PENDENCIAS.md`).
+- ⏳ Ícones reais do PWA. Teste em celular real.

@@ -2,59 +2,71 @@ import * as THREE from "three";
 
 import { MindARThree } from "mindar-image-three";
 
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+
 import { carregarModelo } from "./modelManager.js";
 
-/* ==========================================================
-   Categoria do resíduo -> nome do arquivo .glb dentro de
-   ar/modelos/.
+import { normalizarCategoria } from "../../utils/categories.js";
 
-   MODO DE TESTE (Rodada 20): só existe um modelo pronto até
-   agora (as latas, categoria Metal) — por isso todas as
-   categorias apontam pro mesmo arquivo como placeholder, só
-   pra validar que a lógica de "escolher modelo pela categoria"
-   funciona de ponta a ponta. Assim que os modelos reais
-   chegarem (ver ar/PENDENCIAS.md), é só trocar o valor de cada
-   linha abaixo pelo arquivo .glb correto.
+/* ==========================================================
+   Modelos 3D por categoria (chave canônica, ver
+   utils/categories.js) — arquivos em ar/modelos/, do Miguel
+   (entrega de 17/12/2026). Quando há mais de um, aparecem lado
+   a lado em cima do marcador.
 ========================================================== */
 
-const MODELO_POR_CATEGORIA = {
+const MODELOS_POR_CATEGORIA = {
 
-  "Metal": "cansScaleUpdate.glb",
+  plastic: ["PlasticBottles.glb", "PlasticBag.glb"],
 
-  "Plástico": "cansScaleUpdate.glb",
+  metal: ["Lata_coca.glb", "Lata_pepsi.glb"],
 
-  "Vidro": "cansScaleUpdate.glb",
+  glass: ["GlassBottle.glb", "GlassJar.glb"],
 
-  "Papel": "cansScaleUpdate.glb",
+  paper: ["PaperNewspaper.glb"],
 
-  "Orgânico": "cansScaleUpdate.glb"
+  organic: ["OrganicWaste.glb"]
 
 };
 
-const MODELO_PADRAO = "cansScaleUpdate.glb";
+const CATEGORIA_PADRAO = "plastic";
 
 /* ==========================================================
-   Marcador de teste (Rodada 20)
+   Marcadores: UM arquivo .mind por categoria (ar/targets/)
 
-   targets.mind hoje foi compilado a partir de uma imagem
-   qualquer já existente no projeto (ar/marcador-teste.png, o
-   ícone do EcoRobo), só pra validar o reconhecimento de
-   imagem. Não é o marcador final — precisa ser recompilado com
-   fotos reais dos resíduos (ver ar/PENDENCIAS.md).
+   Os 5 cartões (ar/marcadores/*.jpg) têm o mesmo robô e o
+   mesmo símbolo de reciclagem no meio, e o MindAR enxerga em
+   preto e branco (a cor do cartão não conta). No teste de
+   17/12/2026, mostrando qualquer cartão o MindAR reconhecia
+   quase todos os 5 alvos. Com um .mind único, apontar pro
+   cartão de Metal podia mostrar o modelo de Plástico.
+
+   Como o app já sabe a categoria escaneada, carregamos só o
+   alvo dela: o modelo mostrado é sempre o certo. Efeito
+   colateral: qualquer um dos 5 cartões dispara a AR.
+
+   Pra ter um .mind com os 5 juntos (um cartão = um modelo),
+   os cartões precisam ser bem diferentes entre si em preto e
+   branco (ver ar/PENDENCIAS.md).
 ========================================================== */
+
+/* Tamanho (em larguras do marcador) do maior lado do modelo */
+const TAMANHO_UM_MODELO = 0.7;
+
+const TAMANHO_VARIOS_MODELOS = 0.45;
+
+const ESPACO_ENTRE_MODELOS = 0.5;
 
 export async function iniciarAR() {
 
-  const categoria = await aguardarCategoria();
-
-  const nomeArquivo =
-    MODELO_POR_CATEGORIA[categoria] || MODELO_PADRAO;
+  const categoria =
+    normalizarCategoria(await aguardarCategoria()) || CATEGORIA_PADRAO;
 
   const mindarThree = new MindARThree({
 
     container: document.querySelector("#ar-container"),
 
-    imageTargetSrc: "../targets.mind",
+    imageTargetSrc: `../targets/${categoria}.mind`,
 
   });
 
@@ -63,11 +75,8 @@ export async function iniciarAR() {
   // Sem nenhuma luz, o material do .glb (MeshStandardMaterial —
   // material padrão exportado por Blender/etc, precisa de luz
   // pra ser visível) renderiza completamente preto. O
-  // mindar-image-three não adiciona nenhuma luz sozinho, então
-  // o modelo carregava certinho, na posição certa, mas ficava
-  // invisível (preto sobre o vídeo da câmera). Ambient (luz
-  // geral, sem sombra) + Directional (dá volume/relevo) resolve
-  // sem precisar mexer no modelo em si.
+  // mindar-image-three não adiciona nenhuma luz sozinho.
+  // Ambient (luz geral) + Directional (dá volume/relevo).
   scene.add(new THREE.AmbientLight(0xffffff, 1));
 
   const luzDirecional = new THREE.DirectionalLight(0xffffff, 1);
@@ -76,11 +85,15 @@ export async function iniciarAR() {
 
   scene.add(luzDirecional);
 
-  const modelo = await carregarModelo(`../modelos/${nomeArquivo}`);
+  // Ambiente pra reflexo: os modelos de vidro/plástico usam
+  // MeshPhysicalMaterial, que sem nada pra refletir fica escuro
+  scene.environment = new THREE.PMREMGenerator(renderer)
+
+    .fromScene(new RoomEnvironment(), 0.04).texture;
 
   const anchor = mindarThree.addAnchor(0);
 
-  anchor.group.add(modelo);
+  anchor.group.add(await montarModelos(categoria));
 
   anchor.onTargetFound = () => {
 
@@ -187,6 +200,158 @@ function avisarApp(mensagem) {
     window.parent.postMessage(mensagem, "*");
 
   }
+
+}
+
+/* ==========================================================
+   Carrega os modelos da categoria e encaixa em cima do
+   marcador. Os .glb vêm em metros e com tamanhos bem
+   diferentes (lata 12 cm, garrafas 79 cm) e alguns fora do
+   centro — aqui cada um é centralizado e escalado, sem
+   precisar mexer nos arquivos.
+========================================================== */
+
+async function montarModelos(categoria) {
+
+  const arquivos = MODELOS_POR_CATEGORIA[categoria] || [];
+
+  const grupo = new THREE.Group();
+
+  const tamanho =
+    arquivos.length > 1 ? TAMANHO_VARIOS_MODELOS : TAMANHO_UM_MODELO;
+
+  const modelos = await Promise.all(
+
+    arquivos.map((arquivo) =>
+
+      carregarModelo(`../modelos/${arquivo}`).catch(() => null)
+
+    )
+
+  );
+
+  modelos.filter(Boolean).forEach((modelo, indice, lista) => {
+
+    ajustarMateriais(modelo);
+
+    const encaixado = encaixar(modelo, tamanho);
+
+    encaixado.position.x =
+      (indice - (lista.length - 1) / 2) * ESPACO_ENTRE_MODELOS;
+
+    grupo.add(encaixado);
+
+  });
+
+  return grupo;
+
+}
+
+/* ==========================================================
+   Ajustes de material pra AR (só em memória, os .glb ficam
+   intactos — teste de 17/12/2026):
+
+   • Vidro com "transmission" (vidro físico do Blender) precisa
+     enxergar a cena 3D atrás dele, e na AR atrás só tem o vídeo
+     da câmera (que não faz parte da cena). Resultado: a garrafa
+     sumia e o pote ficava escuro. Vira vidro "clássico":
+     semitransparente, liso e com reflexo.
+   • Material branco/cinza sem textura cujo NOME diz a cor
+     ("Blue_bottle", "Red_cap"...): a cor se perdeu no export,
+     então pintamos pelo nome.
+========================================================== */
+
+const COR_PELO_NOME = [
+
+  [/blue|azul/i, 0x4fa3e0],
+
+  [/red|vermelh/i, 0xe53935],
+
+  [/green|verde/i, 0x43a047],
+
+  [/yellow|amarel/i, 0xf9c80e]
+
+];
+
+function ajustarMateriais(modelo) {
+
+  modelo.traverse((objeto) => {
+
+    if (!objeto.isMesh) {
+
+      return;
+
+    }
+
+    [].concat(objeto.material).forEach((material) => {
+
+      if (material.transmission > 0) {
+
+        material.transmission = 0;
+
+        material.transparent = true;
+
+        material.opacity = Math.max(material.opacity, 0.55);
+
+        material.metalness = 0;
+
+        material.metalnessMap = null;
+
+        material.roughness = 0.1;
+
+        material.roughnessMap = null;
+
+        material.envMapIntensity = 1.5;
+
+        material.depthWrite = false;
+
+        material.needsUpdate = true;
+
+      }
+
+      const semCor =
+        !material.map && material.color &&
+        Math.min(material.color.r, material.color.g, material.color.b) > 0.5;
+
+      if (semCor) {
+
+        const nome = `${material.name} ${objeto.name}`;
+
+        const achado = COR_PELO_NOME.find(([regra]) => regra.test(nome));
+
+        if (achado) {
+
+          material.color.setHex(achado[1]);
+
+        }
+
+      }
+
+    });
+
+  });
+
+}
+
+function encaixar(modelo, tamanho) {
+
+  const caixa = new THREE.Box3().setFromObject(modelo);
+
+  const medidas = caixa.getSize(new THREE.Vector3());
+
+  const centro = caixa.getCenter(new THREE.Vector3());
+
+  const escala = tamanho / Math.max(medidas.x, medidas.y, medidas.z, 1e-6);
+
+  modelo.scale.multiplyScalar(escala);
+
+  modelo.position.sub(centro.multiplyScalar(escala));
+
+  const embrulho = new THREE.Group();
+
+  embrulho.add(modelo);
+
+  return embrulho;
 
 }
 

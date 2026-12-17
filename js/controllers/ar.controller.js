@@ -5,11 +5,10 @@
    Responsável por controlar a tela de Realidade Aumentada
    (protótipo MindAR, pasta ar/, rodando num iframe).
 
-   MODO DE TESTE (Rodada 20): o marcador (ar/targets.mind) e o
-   modelo 3D (ar/modelos/cansScaleUpdate.glb) são placeholders
-   — servem só pra validar que a integração funciona de ponta a
-   ponta. Ver ar/PENDENCIAS.md pro que falta pra virar a versão
-   final.
+   Marcadores: cartões em ar/marcadores/ (um por categoria).
+   A AR carrega o alvo e os modelos 3D da categoria escaneada
+   (ver comentário em ar/scripts/ar.js sobre o porquê de um
+   .mind por categoria).
 
    Comunicação com a experiência AR via postMessage (mesmo
    padrão do jogo — ver game.controller.js e ar/scripts/ar.js):
@@ -198,7 +197,7 @@ function tratarMensagemDoAR(event, iframe, categoria){
 
         esconderLoadingOverlay();
 
-        atualizarStatusMarcador("🔍 Procurando marcador...");
+        atualizarStatusMarcador("🔍 Procurando o cartão...");
 
         return;
 
@@ -206,7 +205,7 @@ function tratarMensagemDoAR(event, iframe, categoria){
 
     if(status === "targetFound"){
 
-        atualizarStatusMarcador("✅ Marcador encontrado!");
+        atualizarStatusMarcador("✅ Cartão encontrado!");
 
         return;
 
@@ -214,7 +213,7 @@ function tratarMensagemDoAR(event, iframe, categoria){
 
     if(status === "targetLost"){
 
-        atualizarStatusMarcador("🔍 Procurando marcador...");
+        atualizarStatusMarcador("🔍 Procurando o cartão...");
 
         return;
 
@@ -461,9 +460,9 @@ function atualizarSubtitulo(categoria){
 
         categoria
 
-        ? `Realidade Aumentada: ${categoria}`
+        ? `Realidade Aumentada: ${categoria}. Aponte a câmera pro cartão do EcoRobo.`
 
-        : "Aponte a câmera pro marcador de teste.";
+        : "Aponte a câmera pro cartão do EcoRobo.";
 
 }
 
