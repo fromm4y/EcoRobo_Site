@@ -1,35 +1,40 @@
-# AR do EcoRobo — o que falta pra sair do modo de teste
+# AR do EcoRobo — status
 
-Miguel, a AR já está ligada dentro do app (botão "Ver em Realidade Aumentada", na tela de Resultado e no Catálogo). Mas ainda em **modo de teste**: reconhece uma imagem qualquer e sempre mostra o mesmo modelo (as latas), não importa a categoria. Serviu só pra provar que funciona. Agora falta o conteúdo de verdade.
+Miguel, os modelos 3D e os cartões entraram no app (17/12/2026) 🎉
 
-## Já está pronto (não mexer)
+## Como está funcionando
 
-- App abre a câmera, reconhece o marcador e mostra o modelo 3D em cima dele.
-- App já sabe qual categoria foi escaneada e já manda essa info pra dentro da AR.
-- AR já avisa o app quando a câmera está pronta e quando acha/perde o marcador.
-- A lógica de "qual modelo mostrar por categoria" já existe — só falta trocar os arquivos (item 2).
+- **Cartões (marcadores):** `ar/marcadores/<categoria>.jpg` (plastic, metal, glass, paper, organic). É o que a pessoa imprime ou mostra na tela.
+- **Alvos do MindAR:** `ar/targets/<categoria>.mind`, **um arquivo por categoria**.
+- **Modelos:** `ar/modelos/*.glb`, ligados à categoria em `MODELOS_POR_CATEGORIA` (`ar/scripts/ar.js`):
 
-## O que você precisa entregar
+| Categoria | Modelos |
+|---|---|
+| Plástico | PlasticBottles + PlasticBag |
+| Metal | Lata_coca + Lata_pepsi |
+| Vidro | GlassBottle + GlassJar |
+| Papel | PaperNewspaper |
+| Orgânico | OrganicWaste |
 
-1. **Uma foto de marcador por categoria** (Plástico, Metal, Vidro, Papel, Orgânico). Boa foto de marcador: bem detalhada, iluminada, sem padrão repetido (nada de fundo liso ou listrado).
+- O app manda a categoria escaneada, a AR carrega o alvo e os modelos dela, e os modelos aparecem **centralizados e no tamanho certo** em cima do cartão (ajuste automático no código, os `.glb` não foram mexidos).
+- Testado no Chromium com uma câmera simulada filmando cada cartão: reconheceu os 5 em ~3 s.
 
-2. **Um modelo 3D (`.glb`) por categoria.** Hoje só existe o de latas (`cansScaleUpdate.glb`). Faltam Plástico, Vidro, Papel e Orgânico.
+## ⚠️ Por que um `.mind` por categoria (e não um com os 5)
 
-3. **Um marcador por categoria, não um só.** Hoje o `targets.mind` foi gerado com uma imagem de teste (o ícone do EcoRobo). Precisa recompilar com as 5 fotos reais.
+O MindAR enxerga **em preto e branco**, então a cor do cartão não ajuda. Os 5 cartões têm o **mesmo robô e o mesmo símbolo de reciclagem** no meio, e no teste quase todo cartão era reconhecido como qualquer um dos 5 alvos. Com um arquivo único, apontar pro cartão de Metal podia mostrar o modelo de Plástico.
 
-## Passo a passo pra trocar
+Como o app já sabe a categoria, carregar só o alvo dela resolve: o modelo é sempre o certo. Efeito colateral: qualquer um dos 5 cartões "liga" a AR.
 
-1. Compile o novo `targets.mind` juntando as 5 fotos, uma por categoria, aqui: https://hiukim.github.io/mind-ar-js-doc/tools/compile/ (arrasta as imagens e baixa o `.mind`). **Anota a ordem** que você arrastou — cada marcador vira um número (0, 1, 2, 3, 4) nessa mesma ordem, e o código usa esse número pra saber qual foi reconhecido.
+**Se quiser "um cartão = um modelo"** (apontar pro cartão e ele descobrir sozinho a categoria): os cartões precisam ser bem diferentes **em preto e branco**, por exemplo cada um com um desenho grande e diferente ocupando a maior parte da imagem. Aí dá pra compilar um `targets.mind` com os 5 e usar 5 âncoras.
 
-2. Substitua `ar/targets.mind` pelo novo arquivo.
+## Ajustes feitos só no código (vale corrigir no Blender)
 
-3. Coloque os 5 `.glb` dentro de `ar/modelos/`.
+- **GlassBottle / GlassJar:** usam *transmission* (vidro físico). Na AR não tem cena atrás do vidro, só o vídeo da câmera, então a garrafa sumia e o pote ficava escuro. O código troca por vidro semitransparente com reflexo.
+- **GlassJar:** a textura base é marrom-escura, então o pote parece cheio. Se a ideia era pote vazio, vale clarear a textura.
+- **PlasticBottles:** os materiais vieram **brancos**, sem a cor. O código pinta pelo nome do material (`Blue_bottle` → azul, `Red_cap` → vermelho...). O ideal é exportar com a cor.
+- **Tamanho dos arquivos:** OrganicWaste tem 3,7 MB e as latas ~1,1 MB cada (29 mil triângulos). No celular, quanto mais leve, mais rápido abre. Dá pra reduzir no Blender (*Decimate*) ou exportar com compressão Draco.
 
-4. Em `ar/scripts/ar.js`, atualize duas coisas:
-   - `MODELO_POR_CATEGORIA` (topo do arquivo) — troca o nome do arquivo de cada categoria pelo `.glb` certo.
-   - A linha `mindarThree.addAnchor(0)` — hoje só usa o marcador 0. Com 5 marcadores, precisa virar 5 âncoras (uma por número, na mesma ordem do passo 1), cada uma mostrando o modelo certo.
+## Arquivos antigos
 
-## Fora do escopo
-
-- Fotos e modelos reais — ficam com você.
-- Visual da experiência AR (cores, layout, animação) — também é com você.
+- `targets.mind` e `marcador-teste.png` (teste) foram removidos.
+- `cansScaleUpdate.glb` / `canScaleUpdate.usdz` continuam, porque `pages/native.html` ainda usa.
